@@ -1,0 +1,3 @@
+# Optional generation of the local reflowable article. Also needs Tectonic and Pandoc.
+pypdfium2==5.13.0
+Pillow==13.0.0

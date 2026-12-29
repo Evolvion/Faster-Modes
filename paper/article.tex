@@ -1,0 +1,42 @@
+\documentclass[aps,prd,reprint,amsmath,amssymb,floatfix,superscriptaddress,longbibliography,nofootinbib]{revtex4-2}
+\newcommand{\fulltitle}{Faster modes and exceptional directions in scalar--Gauss--Bonnet gravity}
+\newcommand{\subjectline}{A sharp hyperbolicity threshold for static black holes}
+\input{style}
+
+\begin{document}
+\renewcommand{\thesection}{\arabic{section}}
+\renewcommand{\thesubsection}{\thesection.\arabic{subsection}}
+\renewcommand{\thetable}{\arabic{table}}
+\makeatletter\def\p@subsection{}\makeatother
+\title{\fulltitle}
+\author{Jan Vorel}
+\email{jan.vorel@evolvion.com}
+\noaffiliation
+\date{29 December 2026}
+\input{opening}
+\input{symbol}
+\input{inertia}
+\input{rigidity}
+\input{exterior}
+\input{blackhole}
+\input{realization}
+\input{boundaries}
+\input{weak}
+\input{closing}
+
+\edef\lastmain{\arabic{equation}}
+\appendix
+\counterwithout{equation}{section}
+\setcounter{equation}{\lastmain}
+\renewcommand{\theequation}{\arabic{equation}}
+\renewcommand{\thesubsection}{\thesection.\arabic{subsection}}
+\makeatletter\def\p@subsection{}\makeatother
+
+\input{continuation}
+\input{higher}
+\input{jets}
+\input{circle}
+\input{full}
+\pdfbookmark[1]{References}{refsection}
+\bibliography{refs}
+\end{document}

@@ -1,0 +1,93 @@
+\section{From pointwise data to a solution}\label{app:jets}
+
+\begin{lemma}[Local realization of scalar and metric data]\label{lem:analytic-jets}
+For $G=1$, analytic $P(\phi,X)$ and $f=\alpha\phi$ with
+$\alpha\ne0$, let an algebraic curvature $R$, a scalar value,
+a covector $u$ and a symmetric tensor $H$ satisfy both field
+equations at a point with $\dd\phi=u$ and $\nabla^2\phi=H$.
+If $N|_{e_0^\perp}>0$ and $M(\tau)$ is invertible, these data
+are realized by a local real analytic solution in the given
+frame.
+\end{lemma}
+
+\begin{proof}
+First realize the data by the preliminary fields
+\[
+ \begin{gathered}
+ g_{ab}(x)=\eta_{ab}-R_{acbd}x^c x^d/3,\\
+ \phi(x)=\phi_0+u_a x^a+H_{ab}x^a x^b/2 ,
+ \end{gathered}
+\]
+where $\eta$ is the Minkowski matrix. Use normal geodesics to
+put these fields in Gaussian time $t$ based on $x^0=0$,
+preserving the frame at the origin. On $t=0$ retain the spatial
+derivatives at the origin through order two of the spatial
+metric $\gamma$ and $\phi$, and through order one of
+$K_{ij}=\partial_t\gamma_{ij}/2$ and $\pi=\partial_t\phi$.
+
+Let $E_{ab}$ be the left side of~\eqref{eq:metric} with indices
+lowered. In $E_{0\mu}$ the first volume tensor in $D(R)$ already
+contains a time index. Consequently neither a curvature component
+with two time indices nor $\nabla_t\nabla_t\phi$ occurs. The
+Gauss and Codazzi identities express these four constraints
+using precisely the spatial derivative orders retained above.
+Rotate the spatial frame to diagonalize the spatial block of $N$,
+with eigenvalues $n_1,n_2,n_3>0$. Use $x^3$ as the evolution
+variable for the constraints and solve for
+\[
+ \partial_3^2\gamma_{11},\quad
+ \partial_3 K_{31},\quad \partial_3 K_{32},\quad \partial_3 K_{11}.
+\]
+For these four variations $N$ is fixed. It uses only scalar
+derivatives and first derivatives of the metric. In the first
+column $\delta R_{1313}=-\delta\gamma_{11,33}/2$, while the
+other columns use the derivative terms
+$R_{0ijk}=\partial_kK_{ij}-\partial_jK_{ik}+\cdots$.
+Contracting in \eqref{eq:D} and lowering the first index gives
+the Jacobian in order $E_{00},E_{01},E_{02},E_{03}$,
+\[
+ \begin{pmatrix}
+ -n_2/2 & 0 & 0 &0\\
+ 0 & n_2 &0&0\\
+ -N_{02}/2 &0&n_1&0\\
+ 0&0&0&-n_2
+ \end{pmatrix},
+ \qquad \det=\tfrac12 n_1 n_2^3>0 .
+\]
+The analytic implicit function theorem gives the solved
+equations without a smallness condition.
+
+Choose the free functions and the data at $x^3=0$ as polynomials
+matching the retained derivatives. To put the solved equations in
+first-order Cauchy--Kowalevski form, introduce
+$p_i=\partial_i\gamma_{11}$, set $\partial_3\gamma_{11}=p_3$,
+evolve $\partial_3p_A=\partial_Ap_3$ for $A=1,2$ and use the
+solved equation for $\partial_3p_3$. All remaining derivatives
+of these unknowns on the right are tangential and of order at
+most one. In particular $\partial_A\partial_B\gamma_{11}$
+is represented by $\partial_Ap_B$. On $x^3=0$ set $p_A$ equal
+to the tangential derivatives of the chosen $\gamma_{11}$ datum.
+Then $\partial_3(p_A-\partial_A\gamma_{11})=0$ preserves
+compatibility. The analytic solution~\cite{CK} matches the
+four remaining derivatives by uniqueness in the implicit
+function theorem.
+
+Finally solve $E_{ij}=0$ and $E_\phi=0$
+for the second time derivatives of $\gamma_{ij}$ and $\phi$.
+In Gaussian time the seven variations are precisely the spatial
+metric and scalar amplitudes of \eqref{eq:symbol} at $\tau$.
+Raising spatial indices, doubling off-diagonal rows for the
+symmetric pairing and changing the scalar row sign are invertible.
+Thus $M(\tau)$ gives a nonsingular time Jacobian.
+Analytic evolution in $t$ again matches
+the prescribed derivatives by uniqueness. The identity
+$2\nabla^a E_{ab}+E_\phi\nabla_b\phi=0$ gives a homogeneous
+first-order system for $E_{0\mu}$. Its derivative terms are
+$-\partial_t E_{00}+\gamma^{ij}\partial_i E_{j0}$ and
+$-\partial_t E_{0i}$ since $E_{ij}=0$.
+The zero constraint data therefore persist by analytic uniqueness.
+\end{proof}
+
+This argument gives local existence for analytic data. It makes
+no assertion about global extension or a well-posed smooth
+initial value problem.

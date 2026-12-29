@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="author" content="Jan Vorel">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="When does a black hole admit real wave speeds in every direction?">
+<meta name="citation_title" content="Faster modes and exceptional directions in scalar–Gauss–Bonnet gravity">
+<meta name="citation_author" content="Vorel, Jan">
+<meta name="citation_publication_date" content="2026/12/29">
+<title>Faster modes · Interactive guide · Jan Vorel</title>
+<link rel="stylesheet" href="guide/main.css">
+<script defer src="guide/site.js"></script>
+<script defer src="guide/main-data.js"></script>
+<script defer src="guide/main.js"></script>
+<noscript><style>.requires-js,.reading-tools,.interactive,.copy{display:none!important}</style></noscript>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header><div class="wrap mast">
+<a href="index.html" class="brand"><svg viewBox="0 0 40 36" width="40" height="36" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="20" cy="18" r="15"/><path d="M5 18h30M20 3v30M9 29 31 7"/><path stroke="#b7552e" stroke-width="3" d="M5 18a15 15 0 0 1 4-10M35 18a15 15 0 0 1-4 10"/></svg>Faster modes</a>
+<nav aria-label="Main"><a href="index.html" aria-current="page">Guide</a><a href="letter.html">Article</a><a href="lean.html">Lean proofs</a><a class="pdf" href="Faster-Modes.pdf">PDF ↗</a></nav>
+</div></header>
+<main id="content" class="wrap home">
+<section class="hero" id="horizon">
+<div class="copyblock">
+<p class="eyebrow">Black hole characteristics &nbsp; / &nbsp; Research guide</p>
+<h1>Faster modes and <em>exceptional directions</em></h1>
+<p class="subtitle">in scalar–Gauss–Bonnet gravity</p>
+<p class="intro">Can a real mode travel faster than light while another mode has an imaginary frequency? The answer depends on the coupling and the direction you test.</p>
+<p class="byline">Jan Vorel &nbsp; · &nbsp; 29 December 2026</p>
+<div class="actions"><a class="button" href="Faster-Modes.pdf">Read the paper ↗</a><a href="letter.html#thm-blackhole">Explore Theorem 1 →</a></div>
+</div>
+<div class="plot interactive">
+<div class="plot-top"><span>Squared speeds · Horizon limit</span><span id="regime"></span></div>
+<svg id="directions" viewBox="0 0 500 245" role="img" aria-label="Directions on a meridional section of the observer sky"></svg>
+<div class="readouts" aria-live="polite">
+<div><small>Slow w<sub>−</sub></small><strong id="slow"></strong></div>
+<div><small>Pure w<sub>T</sub></small><strong id="pure"></strong></div>
+<div><small>Fast w<sub>+</sub></small><strong id="fast"></strong></div>
+</div>
+<div class="control"><label for="parameter">Horizon parameter c <output for="parameter" id="cText"></output></label>
+<input id="parameter" type="range" min="101" max="199" value="165" step="1">
+<label for="angle">Angle from radial <output for="angle" id="angleText"></output></label>
+<input id="angle" type="range" min="0" max="90" value="75" step="1">
+<div class="picks"><button data-c="130">Below</button><button data-c="150">Threshold</button><button data-c="175">Above</button><button data-angle="0">Radial</button><button data-angle="90">Tangent</button></div>
+</div></div></section>
+<nav class="jumpbar" aria-label="Guide sections"><a href="#horizon">Horizon</a><a href="#onset">Dilatonic onset</a><a href="#sky">Exceptions</a></nav>
+<noscript><p>Interactive figures require JavaScript. The article, proofs, PDF and all result summaries are available without it.</p></noscript>
+<section class="lesson split">
+<div><p class="eyebrow">01 &nbsp; / &nbsp; The horizon limit</p>
+<h2>Which root crosses zero?</h2>
+<p>The readouts are <b>squared</b> speeds in units where light travels at one. A negative value gives an imaginary pair. In the static-frame limit the angular dependence of each root is especially simple.</p>
+<div class="formula-line">w = z + (1 − z)x &nbsp; · &nbsp; z = cos² θ</div>
+<p>Here <i>x</i> is a tangential squared speed. Only the slower one changes sign, at c = 3/2 or γ<sub>h</sub> = 1/√108. The frame approaches the horizon from outside. No static observer sits on it.</p>
+<div class="refs"><a href="letter.html#eq-xpm">Equation (37) ↗</a><a href="lean.html#coupling_threshold">Lean threshold ↗</a></div>
+</div>
+<div class="paper-panel interactive" aria-live="polite">
+<div class="eyebrow">Selected direction</div><h3 id="diagnosis"></h3>
+<p id="why"></p><div class="pairs">
+<div><span>Horizon coupling γ<sub>h</sub></span><b id="gamma"></b></div>
+<div><span>Radial fraction z</span><b id="z"></b></div>
+<div><span>Kinetic factor (2 − c) / c</span><b id="kinetic"></b></div>
+</div>
+<p id="band" class="small"></p></div>
+</section>
+<div class="rulebox"><h3>What holds at every exterior radius?</h3>
+<p>For regular linear coupling, every direction admits a faster real root at each finite radius outside the horizon. All roots pass the hyperbolicity test throughout the exterior exactly up to and including γ = 1/√108. Above it, no time covector works on a sufficiently small exterior collar.</p>
+<div class="refs"><a href="lean.html#exterior_dichotomy">Direction argument ↗</a><a href="lean.html#real_frequencies">Four factors ↗</a><a href="lean.html#no_time_direction">Change of time ↗</a></div></div>
+<section class="lesson" id="onset">
+<div class="kicker"><div><p class="eyebrow">02 &nbsp; / &nbsp; Exponential coupling</p><h2>Onset precedes minimum mass</h2></div>
+<div class="refs"><a href="letter.html#sec-numbers">Section 6.7 ↗</a><a href="checks/dilaton.py">Numerical solver ↗</a></div></div>
+<p class="lead">In the unit-exponent dilatonic family, the angular failure begins when the scaled mass is about <b>0.0778% above</b> the numerical minimum. Follow the branch from left to right as the horizon coupling grows.</p>
+<div class="panel-grid interactive">
+<div class="graph">
+<div class="plot-top"><span>Scaled mass M / √α<sub>d</sub></span><span>Numerical</span></div>
+<svg id="curve" role="img" viewBox="0 0 560 326" aria-label="Dilatonic mass against horizon parameter with onset and local minimum"></svg>
+<p class="small">Computed samples, including p = 1/3 and a refined local minimum. The endpoint p = 0 is excluded.</p>
+</div>
+<div class="paper-panel">
+<div class="eyebrow" id="massFlag"></div><h3 id="massTitle"></h3>
+<div class="control"><label for="branch">Selected c <output for="branch" id="valueC"></output></label><input id="branch" type="range" min="0" max="98" value="16" step="1"></div>
+<div class="pairs"><div><span>Parameter p</span><b id="p"></b></div><div><span>Scaled mass</span><b id="mass"></b></div><div><span>First zero r<sub>0</sub> / r<sub>h</sub></span><b id="edge"></b></div></div>
+<div class="picks"><button data-mass="critical">Onset</button><button data-mass="turn">Minimum</button><button data-mass="last">Last sample</button></div></div>
+</div>
+<p class="small">The first zero tracks the slow tangential pair. It does not locate the full region where every time covector fails. The all-radius result above assumes linear coupling.</p></section>
+<section class="lesson" id="sky">
+<div class="kicker"><div><p class="eyebrow">03 &nbsp; / &nbsp; Local examples</p><h2>Choose the exceptional directions</h2></div>
+<div class="refs"><a href="letter.html#th-realization">Theorem 12 ↗</a><a href="lean.html#prescribe">Lean construction ↗</a></div></div>
+<p class="lead">An exceptional normal has no faster mode. Away from the spherical black-hole branch, the paper constructs local examples with any prescribed set of up to four exceptional directions on a transverse circle.</p>
+<div class="panel-grid interactive">
+<div class="plot conic"><div class="plot-top"><span>Transverse circle</span><span id="countLabel"></span></div>
+<svg id="conic" viewBox="0 0 480 355" role="img" aria-label="Two affine factors intersecting a unit circle at the chosen directions"></svg>
+<p class="small">Drag a point or use the controls. The diagram keeps points at least 12° apart for legibility. The theorem only requires distinct points.</p></div>
+<div class="paper-panel">
+<h3>Two lines select the zeros</h3>
+<p>Choose how many points to place. Each factor is a chord, a tangent or the line at infinity.</p>
+<div class="picks" id="counts" aria-label="Number of exceptional points">
+<button data-count="0">0</button><button data-count="1">1</button><button data-count="2">2</button><button data-count="3">3</button><button data-count="4">4</button></div>
+<div id="pointTools"><label for="selected">Selected point</label><select id="selected"></select>
+<div class="control"><label for="position">Angle <output id="angleNow" for="position"></output></label>
+<input type="range" id="position" min="0" max="359" step="1" value="20"></div></div>
+<p id="factors" role="status"></p><button class="text-btn" type="button" id="reset">Reset points</button></div></div>
+<p>The construction above chooses the zeros of a quadratic on a unit circle. Appendix C realizes the data as solutions and excludes further exceptions. With independent couplings to multiple scalars, the full exceptional set can also be a round circle or the entire sky.</p>
+<div class="refs"><a href="letter.html#app-circle">Appendix C ↗</a><a href="letter.html#thm-several">Theorem 17 ↗</a><a href="checks/realization.py">Algebra checks ↗</a></div></section>
+<section class="closing"><h2>Three distinct tests</h2><p>Kinetic signs, comparison of phase speeds with light, and reality of all roots answer different questions. Hyperbolicity of the physical polynomial is necessary for evolution. A particular formulation and its gauge need further checks.</p>
+<div class="refs"><a href="letter.html">Read the annotated article →</a><a href="lean.html">Inspect the formal proofs →</a></div></section>
+</main>
+<footer><div class="wrap foot"><div><b>Faster modes and exceptional directions in scalar–Gauss–Bonnet gravity</b>
+<p>Jan Vorel · 29 December 2026</p></div>
+<nav aria-label="Files"><a href="Faster-Modes.pdf" download="Faster-Modes.pdf">Download PDF</a><a href="CITATION.bib">BibTeX</a>
+<a href="README.md">Reproduce</a><a href="https://github.com/Evolvion/Faster-Modes">GitHub ↗</a><a href="#content">Top ↑</a></nav></div></footer>
+</body></html>

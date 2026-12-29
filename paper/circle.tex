@@ -1,0 +1,142 @@
+\section{Prescribing exceptions on a circle}\label{app:circle}
+
+\begin{proof}[Proof of Theorem~\ref{th:realization}]
+Use the conic, the form $K$ and the extension by zero in
+Section~\ref{sec:realization}. \paragraph*{The pointwise data.}
+Take $m>0$ and $\varepsilon\ne0$ sufficiently small. Define
+\begin{equation}\label{eq:prescription}
+\begin{gathered}
+ J=h^{-1}+\varepsilon K,\qquad B=J^{-1},\\
+ d=\det(h^{-1}B),\qquad T=\tr(h^{-1}B),\\
+ A=-m^2/4,\qquad \sigma=\alpha^2m^4/3,\\
+ b=\frac{4d}{d+\sigma}-T,\qquad \kappa=\frac{m^2}{6b(d+\sigma)},\\
+ N=B+b\,z\otimes z,\\ \Delta=bd,\qquad
+ \nabla^2\phi=\frac{g-N}{4\alpha}.
+\end{gathered}
+\end{equation}
+Here $B$ vanishes on $e$. As $(m,\varepsilon)\to(0,0)$,
+$N\to g$ and $b,d\to1$. Prescribe
+\begin{equation}\label{eq:prescribed-curvature}
+ R=\kappa I_N+Y,\quad
+ \mathcal Y^{ij}:=D(Y)^{iajb}z_a z_b
+       =\frac{A h^{ij}+3\kappa\Delta J^{ij}}{b},
+\end{equation}
+where $h^{ij}$ denotes $h^{-1}$ on $E$, and $Y$ vanishes if
+any argument is $e$. The map $Y\mapsto\mathcal Y$ is an isomorphism
+from algebraic curvatures on $E$ to symmetric forms on $E^*$.
+Indeed contraction with the volume tensor identifies the three
+bivector components with three covector components, and the
+alternating four-form on $E$ vanishes.
+
+\paragraph*{Both field equations.}
+The double dual of $I_N$ is $-\Delta I_{N^{-1}}$ with all indices
+up. Consequently the contraction $D(R)^{acbd}N_{cd}$ has blocks
+\[
+ \begin{gathered}
+ -3\kappa\Delta J+b\mathcal Y=A h^{-1},\qquad
+ 0,\\
+ -\frac{3\kappa\Delta}{b}+\mathcal Y^{ij}B_{ij}
+ =\frac{AT+6\kappa\Delta}{b}=-A .
+ \end{gathered}
+\]
+The last equality uses $6\kappa\Delta=-A(T+b)$.
+These are exactly the blocks in~\eqref{eq:metric} since
+$P=-m^2/2$ and $P_X=1$.
+
+In our sign convention $\GB(R)=-D(R)^{abcd}R_{abcd}$.
+The contraction of $D(Y)$ with $Y$ vanishes, and its contraction
+with $I_N$ is $4b\mathcal Y^{ij}B_{ij}$. Thus
+\[
+ \GB(R)=24\kappa^2\Delta-8\kappa(AT+9\kappa\Delta)
+       =8\kappa Ab .
+\]
+This gives $\Box\phi+\alpha\GB(R)=(4-T-b)/(4\alpha)+8\alpha\kappa Ab=0$.
+The data tend to the flat constant-scalar data, so the kinetic
+inertia persists by continuity. The strict signs at $\tau$ and on
+the compact unit sphere in~\eqref{eq:reality-signs} persist as
+well. Lemma~\ref{lem:interlace} proves hyperbolicity at the event.
+
+\paragraph*{Nonzero Weyl tensor.}
+The Einstein tensor of the restriction of $R$ to $E$, computed
+with $h$, is $(A/b)h+2\kappa d\,hJh$. Indeed the three-dimensional
+double dual gives $-d\,hJh$ for $I_B$ and $h\mathcal Y h$ for $Y$.
+Since $R_{ieje}=\kappa bB_{ij}$, the four-dimensional Weyl tensor
+satisfies
+\[
+ C_{ieje}=\frac{\kappa}{2}\,\tf_h\!\left(bB-2d\,hJh\right)_{ij}.
+\]
+If this vanished, $F=h^{-1}B$ would satisfy
+$bF-2d F^{-1}=c\,\mathrm{Id}$ for some real $c$.
+The two roots of $b\lambda^2-c\lambda-2d=0$ are real and of
+opposite signs. Since $F$ is close to the identity, only the
+positive root can occur. The roots are simple, so $F$ would
+be scalar, contradicting the choice of $K$.
+
+\paragraph*{The characteristics on the circle.}
+For a covector $\xi$ annihilating $e$ put $r=h^{-1}(\xi,\xi)$ and
+$q=J(\xi,\xi)$. From~\eqref{eq:prescribed-curvature} the two
+diagonal blocks of $-NV(\xi)/(4\alpha)$ are
+\[
+ -\kappa\Delta\bigl(q\,\mathrm{Id}-\xi\otimes J\xi\bigr),
+ \qquad Ar+2\kappa\Delta q ,
+\]
+and the off-diagonal blocks vanish. The trace of this matrix is
+$Ar$. Substitution in~\eqref{eq:quartic} gives
+\begin{equation}\label{eq:transverse-Q}
+ Q=-\Delta qr+
+ 16\alpha^2(2\kappa\Delta q+Ar)(6\kappa\Delta q+Ar).
+\end{equation}
+
+At any transverse normal $n$ outside the prescribed set, the covector $k=\tau+n^\flat$
+has $r=0$ and $q\ne0$, so $Q(k)=192\alpha^2\kappa^2\Delta^2 q^2>0$.
+The values $Q(n^\flat)$ and $Q(\tau)$ are negative uniformly in $n$
+by continuity from the flat data. Along $\omega\tau+n^\flat$ there
+are therefore roots both in $(0,1)$ and above one.
+
+For each prescribed point both $r$ and $q$ vanish at $k$.
+Equation~\eqref{eq:transverse-Q}
+gives zero derivative of $Q$ along $E^*$ there. The reflection
+$e\mapsto-e$ preserves $g,N,R$ and the scalar entry, so $Q$
+is even in the remaining component. Its full derivative at $k$
+therefore vanishes, also when the observer time covector is
+outside $E^*$. Hence
+\[
+ \frac{q(\omega\tau+n^\flat)}{\omega-1},
+ \qquad
+ \frac{Q(\omega\tau+n^\flat)}{(\omega-1)^2}
+\]
+are polynomials tending coefficientwise to $-(\omega+1)$ and
+$-(\omega+1)^2$, respectively. For small $m,\varepsilon$ all
+coefficients stay strictly negative. Thus neither factor has a
+positive root other than one.
+As $q(k)=0$, Lemma~\ref{lem:plane} gives a three-dimensional
+luminal kernel.
+
+\paragraph*{Excluding every direction off the circle.}
+Suppose an exceptional null covector $k=\xi+pz$ has $\xi\in E^*$
+and $p\ne0$. Then $r=h^{-1}(\xi,\xi)=-p^2$, and
+$q(k)\le0$ gives $J(\xi,\xi)\le-p^2/b$.
+Lemma~\ref{lem:sign} requires $D(R)^{acbd}z_a k_c z_b k_d\ge0$.
+But~\eqref{eq:prescribed-curvature} gives
+\[
+ \begin{gathered}
+ D(R)^{acbd}z_a k_c z_b k_d
+ =\frac{Ar}{b}+2\kappa d J(\xi,\xi)
+ \\ \le\frac{p^2}{b}(-A-2\kappa d)<0 .
+ \end{gathered}
+\]
+Indeed $-A-2\kappa d=A(T-2b)/(3b)$, and $T\to3$, $b\to1$.
+This contradiction completes the exclusion.
+Lemma~\ref{lem:analytic-jets} realizes the data in a
+local analytic solution.
+\end{proof}
+
+The program \texttt{checks/realization.py} verifies 24 pointwise
+vacuum examples by exact rational arithmetic. It checks both
+field equations and the Weyl tensor, and compares the two
+determinants in temporal gauge with their predicted factors on
+the 120 nodes $(i,j)$ with $i,j\ge0$ integral and $i+j\le14$
+in the transverse plane at $\xi_0=-1$. This triangular grid
+determines each polynomial of total degree at most fourteen.
+It also tests the prescribed roots for a second observer whose
+circle has radius $3/5$ and offset $4/5$.

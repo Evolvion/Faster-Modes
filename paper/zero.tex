@@ -1,0 +1,90 @@
+\subsection{Two directions at a vanishing gradient}\label{sec:zero}
+
+\begin{theorem}[Zero gradient]\label{thm:zero}
+Suppose $u=0$ and $R\ne0$. At most two directions on the
+entire sky are exceptional. In the fixed theory $f=\alpha\phi$,
+$\alpha\ne0$, every pair of distinct directions is realized as
+the whole exceptional set of a local analytic vacuum with
+nonzero physical Weyl tensor.
+\end{theorem}
+
+\begin{proof}
+Now every direction is transverse. Equation~\eqref{eq:metric}
+gives $D(R)^{acbd}N_{cd}=0$. Replacing the metric volume tensors
+by the volume tensors of $N$ changes this expression by a scalar
+factor. It is therefore equivalent to $\Ric_N(R)=0$, where
+the contraction uses $N^{-1}$. In this proof the auxiliary frames
+are orthonormal or null for $N$.
+
+Suppose first that an exceptional $k$ has $q(k)<0$. Choose its
+kernel as the spatial hyperplane. Lemma~\ref{lem:plane} gives
+$R_{ijkl}=0$ there and $\kappa=0$ for every exception. The Ricci
+contraction gives $R_{0i0j}=0$. The remaining entries have the form
+$R_{0ijk}=\epsilon_{jkl}B_{il}$, with $\epsilon_{123}=1$.
+The mixed Ricci contraction and Bianchi identity make $B$
+symmetric and trace free, respectively.
+
+Any second exceptional hyperplane has, after a spatial rotation,
+basis $e_1,e_2,e_3+v e_0$ with $0<|v|\le1$. Its curvature
+restriction vanishes. Evaluating with the last basis vector
+once and twice gives
+\[
+ B_{13}=B_{23}=0,\qquad B_{12}=0,\qquad B_{11}=B_{22}.
+\]
+Thus $B$ has a unique simple eigenline since $R\ne0$.
+Every other exceptional covector must belong to the same
+two-plane spanned by the temporal covector and this spatial
+axis. The Lorentzian null cone of $g^{-1}$ contains at most two
+projective directions in any two-plane.
+
+Suppose instead that all exceptional covectors are $N$-null.
+Here $R$ itself is a nonzero Weyl tensor relative to $N$.
+Every exception is a \emph{repeated} principal null direction
+of this tensor. To see the multiplicity, choose a null frame
+$\ell,n,m,\bar m$ for $N$, with $\ell$ dual to an exceptional
+covector, $N(\ell,n)=-1$ and $N(m,\bar m)=1$.
+By~\eqref{eq:plane}, $R_{\ell A\ell B}=R_{\ell ABC}=0$
+for screen indices. Ricci contraction gives $R_{\ell n\ell A}=0$.
+Parametrize null rays and screen vectors by
+\[
+ L=\ell+\bar w m+w\bar m+|w|^2 n,\qquad M=m+w n .
+\]
+Then $L\wedge M=\ell\wedge m+
+w(\ell\wedge n+\bar m\wedge m)+w^2\bar m\wedge n$.
+The Petrov polynomial $R(L,M,L,M)$ consequently has zero
+constant and linear terms. A nonzero Weyl tensor has four
+principal directions counted with multiplicity~\cite{Reall},
+so at most two can be repeated. The preceding magnetic argument
+is needed for exceptions timelike for $N^{-1}$.
+
+\paragraph*{Sharpness.}
+Take $N=g$, $u=0$ and $\nabla^2\phi=0$.
+Choose a Lorentz frame in which the two prescribed null rays
+have raised directions $e_0\pm e_3$. With
+$E=B=t\,\diag(1,1,-2)$ prescribe
+\[
+ \begin{gathered}
+ R_{0i0j}=E_{ij},\qquad R_{0ijk}=\epsilon_{jkl} B_{il},\\
+ R_{ijkl}=-\epsilon_{ijm}\epsilon_{kln} E_{mn}.
+ \end{gathered}
+\]
+This Ricci-flat algebraic curvature has equal electric and
+magnetic parts, so $\GB=8(\tr E^2-\tr B^2)=0$.
+Both equations hold. For $s=-\xi_0^2+\xi_3^2$,
+$\rho=\xi_1^2+\xi_2^2$ and $\mu=192\alpha^2t^2$,
+substitution in~\eqref{eq:quartic} gives
+\begin{equation}\label{eq:pair-axes}
+        q=s+\rho,\qquad Q=-(1-\mu)q^2-6\mu s\rho .
+\end{equation}
+Thus $Q$ is positive on every nonaxial null ray for $t\ne0$.
+Normalize an axial covector $k$ to unit frequency for the
+original observer. At $\xi=k+x\tau$, $x>0$, we have
+$q=-x(2+x)$ and $\rho(\xi)=x^2\rho(\tau)$. Therefore, with
+$y=x\rho(\tau)/(2+x)$,
+\[
+ Q(\xi)/q(\xi)^2=-(1-\mu)+6\mu y(1+y)\le Q(\tau)<0 .
+\]
+There is no faster root along either axis. For sufficiently
+small nonzero $t$ the kinetic hypothesis and
+Lemma~\ref{lem:analytic-jets} apply in the original frame.
+\end{proof}

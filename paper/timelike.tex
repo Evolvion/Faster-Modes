@@ -1,0 +1,83 @@
+\subsection{Strictly subluminal propagation on an open set}
+\label{sec:timelike-gradient}
+
+A non-timelike gradient, including zero, always has an
+orthogonal null covector. Lemma~\ref{lem:plane} therefore
+forces at least one real root at or above light speed for
+every such gradient, even if $f'=0$. Strict subluminality on
+the entire sky requires a timelike gradient. The next example
+shows that this necessary condition can be attained.
+
+\begin{proposition}[A timelike gradient]\label{prop:timelike-gradient}
+Fix $G=1$, $P=X$ and $f=\alpha\phi$ with $\alpha\ne0$.
+There are local real analytic vacua with timelike $u$, nonzero
+Weyl curvature and the kinetic hypothesis of Section~\ref{sec:time}
+throughout an open spacetime neighbourhood. In the rest frame
+of the scalar, for every unit spatial normal, $q$ has one positive root and $Q$ has two distinct
+positive roots, all strictly below one. The data at the central
+event can be arbitrarily close to flat data with constant scalar.
+\end{proposition}
+
+\begin{proof}
+In an orthonormal coframe take $u=m e^0$, $m>0$, and prescribe
+\[
+ N=\diag(-a,h,h,h),\qquad \nabla^2\phi=(g-N)/(4\alpha).
+\]
+With $b$ the Euclidean spatial metric, $\epsilon_{ijk}$ its volume
+form and $B=\diag(1,1,-2)$, take
+\[
+ \begin{gathered}
+ R_{0i0j}=T b_{ij},\qquad R_{ijkl}=W(I_b)_{ijkl},\\
+ R_{0ijk}=\delta\,\epsilon_{jk\ell}B_{i\ell}.
+ \end{gathered}
+\]
+The last term obeys the first Bianchi identity since $\tr B=0$.
+Its nonzero components have four distinct indices, so it is
+trace-free and contributes nothing to $D(R)^{acbd}N_{cd}$.
+The other terms are spatially isotropic and have zero Weyl part.
+Thus $\delta\ne0$ gives nonzero Weyl curvature.
+
+The temporal and spatial diagonal equations in~\eqref{eq:metric}
+are $3hW=2hT-aW=m^2/4$. The off-diagonal equations vanish.
+Since $\Box\phi=(4-a-3h)/(4\alpha)$ and
+$\GB=-24TW-48\delta^2$, both field equations hold for
+\begin{equation}\label{eq:timelike-data}
+ \begin{gathered}
+ W=\frac{m^2}{12h},\\
+ a=\frac{4-3h-144\alpha^2W^2-192\alpha^2\delta^2}
+          {1+48\alpha^2W^2/h},\\
+ T=\frac{3h+a}{2h}W .
+ \end{gathered}
+\end{equation}
+
+Fix $h=1+\eta$ with $\eta>0$ small. First set $\delta=0$.
+For small $m$ we have $0<a<h$, giving pure speed $\sqrt{a/h}$.
+For $k=\tau+n^\flat$ let $K=e_0+n$ and choose an orthonormal
+pair $X_1,X_2$ perpendicular to $n$ in space. Direct dualization gives
+\[
+ \mathcal J_R(k)=W K\otimes K+(T+W)\sum_{i=1}^2 X_i\otimes X_i .
+\]
+The eigenvalues of $\mathcal J_R(k)N$ on $\ker k$ are
+$p=(h-a)W$ and $s=h(T+W)$ twice. Thus for $m>0$,
+\[
+ Q(k)=16\alpha^2 p(p-4s)<0,\qquad 4s-p=3(3h+a)W .
+\]
+
+Write $Q_n(v)=Q(v\tau+n^\flat)$. At $m=0$ we have
+$a=1-3\eta$ and $Q_n(v)=-\Delta(1/h-v^2/a)(1-v^2)$.
+Choose $\sqrt{(1-3\eta)/h}<v_*<1$. Then $Q_n(0)<0$ and
+$Q_n(\pm v_*)>0$. These signs persist for small positive $m$,
+and the null calculation gives $Q_n(\pm1)<0$ by homogeneity
+and reversal of $n$. Fix such an $m$. Compactness of the unit
+sphere makes all five inequalities uniform, so they persist for
+sufficiently small nonzero $\delta$. The four intervals between
+the five test points each contain a root and exhaust the quartic.
+
+Taking $\eta$, then $m$, then $|\delta|$ sufficiently small
+ensures the kinetic hypothesis by continuity and permits
+Lemma~\ref{lem:analytic-jets} to realize the data. In a smooth
+frame with $e_0=-u^\sharp/\sqrt{-g^{-1}(u,u)}$ the same strict
+signs persist on a neighbourhood, including the signs of $q$
+at $0$ and $\pm1$. Timelikeness of $u$ and nonvanishing of the
+Weyl tensor persist there as well.
+\end{proof}

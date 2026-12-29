@@ -1,0 +1,161 @@
+\section{Continuation from the horizon to infinity}\label{app:continuation}
+
+Here we prove the global estimates used in
+Section~\ref{sec:bhcones}. We keep the notation of
+\eqref{eq:radial-vars}--\eqref{eq:system}. The main issue is
+to prevent a zero of $\mathcal K$, which multiplies the radial
+coefficient $a$ in~\eqref{eq:a-eliminated}. A comparison between
+the scalar slope $y$ and the curvature $U$ simultaneously controls
+this denominator and separates the radial cones.
+
+\subsection{Comparison identities}
+
+Set $L=y-24\lambda U$ and recall $e=b-a$. By the metric equations,
+\begin{equation}\label{eq:UV}
+ 2h(U+V)=2\sigma+eW,\qquad
+ \mathcal B=-48UV+\frac{8\sigma}{h}(U+V+W).
+\end{equation}
+Using $\dot\lambda=-2\lambda$ and the geometric formula for $T$,
+the scalar equation becomes
+\begin{equation}\label{eq:L}
+ s\dot L=-(s+U-V)L+
+      8\lambda\left[\frac{\sigma}{h}(U+V+W)-3sT\right].
+\end{equation}
+Two further identities are
+\begin{align}
+ \mathcal K e
+  &=2ds+8\lambda U L
+       +\frac{32\lambda^2\sigma}{h^2}\big[(3b-h)W+2\sigma\big],
+       \label{eq:egap}\\
+ \frac{\dot y}{y}
+  &=1+\frac{y^2}{4h}-\frac{D e}{2hds} .\label{eq:ylog}
+\end{align}
+For~\eqref{eq:egap}, use the expression for $\mathcal B$ affine
+in $a$, set $a=b-e$ in~\eqref{eq:e} and complete the square
+$48U^2=12(bW+\sigma)^2/h^2$. For~\eqref{eq:ylog}, substitute
+$U+V$ from~\eqref{eq:UV} into $e=d(s+U+V)-4\lambda s\dot y$.
+
+\subsection{Strict exterior bounds}
+
+At the horizon $L=0$. Dividing the source term in
+\eqref{eq:L} by $s$ gives a strictly positive limit
+$8\gamma(y_h^2/4+3c^2)$. Since $s=cx+O(x^2)$ and
+$U-V\to c$, this limit equals $2\dot L(0)$. Hence the following
+conditions hold just outside the horizon:
+\begin{equation}\label{eq:bootstrap}
+   0<s<1,\quad 0<y<\sqrt6,\quad L>0,\quad a>0,\quad
+   \mathcal K>0 .
+\end{equation}
+Throughout any such interval $0<d<e^{-2x}<1$, $1<h<2$ and
+$D=2+d(3s-1)\ge\min(1+3s,2)$. Consequently
+$0<U\le(1+s/2)/D<1$ and $1<b<2$. The metric equations give
+\begin{equation}\label{eq:Tnegative}
+ 2h^2 T=(b-2h)\sigma-a(bW+2hU)<0 .
+\end{equation}
+Because $3b>h$ and $\mathcal K<1$, equation~\eqref{eq:egap}
+implies $e>2ds$. In particular $U+V>0$, and the positive source
+in~\eqref{eq:L} prevents $L$ from crossing zero. Furthermore
+\[
+  \dot W=(\sigma-aW)/h>-2W,\qquad
+                   W>e^{-2x}>d.
+\]
+Thus $y>24\lambda U$ stays positive on every finite interval.
+
+\paragraph*{Upper bound on the scalar slope.}
+At a first contact with $y=\sqrt6$ one would have
+$\sigma=3s/2$, $L/y=1-dU$ and
+$e/(2d)\ge s+U(1-dU)$ by~\eqref{eq:egap}. To force $\dot y<0$
+in~\eqref{eq:ylog}, observe that
+\begin{align*}
+ &D[s+U(1-dU)]-s(h+3/2)
+  \\ &\quad=1-ds(1-2s)-\frac{d(1+s/2)^2}{D}\\
+  &\quad\ge\frac{s(1-9s/4+3s^2)}{1+3s}>0 .
+\end{align*}
+Here $d(1-2s)\le1-s$ and $d/D$ increases with $d$ at fixed $s$.
+This excludes first contact.
+
+\paragraph*{The radial coefficient.}
+From $d<W$ we get
+$dU\le W(1+s/2)/(1+4s-3s^2)$. Also
+$2(h-b)W-\sigma\ge-2W-3s/2\ge-2$. Therefore
+\begin{align}
+ \mathcal K a
+ &\ge 1-2Ws-\frac{W(1+s/2)}{1+4s-3s^2}-\frac{sW^2}{2}\notag\\
+ &=\frac{s(4-19s+38s^2-22s^3+3s^4)}{2(1+4s-3s^2)}>0 .
+ \label{eq:alower}
+\end{align}
+Indeed, writing $z=s/(1-s)$ and multiplying the quartic by
+$(1+z)^4$ gives $4-3z+5z^2+13z^3+4z^4>0$.
+
+\paragraph*{Continuation.}
+Suppose the interval ended at finite $x_*>0$. Away from $x=0$,
+$d$ is uniformly below one. As $s$ tends to zero the right
+side of~\eqref{eq:a-eliminated} approaches $1-d/(2-d)$ uniformly
+in the allowed $y,d$. Since $0<\mathcal K<1$, $\dot s=(aW-\sigma)/h$
+is strictly positive for all sufficiently small $s$. Thus $s$
+stays bounded away from zero. The bounds on $W$ and $y$ also
+bound $d$ away from zero at this finite endpoint. Now
+$\mathcal K e>2ds$ and $e<b<2$ bound $\mathcal K$ away from zero,
+and~\eqref{eq:alower} bounds $a$ away from zero. The ordinary
+differential equations are regular on a compact set there.
+The strict boundary signs for $L$ and $y$ exclude contact even
+at this endpoint. Local continuation contradicts maximality.
+This proves~\eqref{eq:bootstrap} and $e>2ds$ for every $x>0$.
+
+\subsection{The asymptotic end}
+
+As $x\to\infty$, $d=O(e^{-2x})$, $\mathcal K\to1$ and $a\to1$
+uniformly in the allowed range of $s,y$. The same lower barrier
+for $s$ works at late times. Since $\mathcal B$ is bounded and
+$U-V=(a+b)W/(2h)>0$, equation~\eqref{eq:system} yields
+$\dot y\le-y+C e^{-2x}$. It follows that $y=O(r^{-1})$,
+$d=O(r^{-3})$ and $a,b,h=1+O(r^{-3})$. In particular
+\[
+  \dot W=-W+O(r^{-2}),\qquad
+  W=2M/r+O(r^{-2}) .
+\]
+The limit $2M=\lim rW$ is positive, since
+$\dot W\ge-(a/h)W$ and $a/h-1$ is integrable in $x$.
+Integrating $\dot{\log A}=2U/s=2M/r+O(r^{-2})$ and normalizing
+time gives $A=1-2M/r+O(r^{-2})$. The scalar approaches a
+finite constant. This proves the claimed asymptotic flatness.
+
+\subsection{A stronger bound up to the angular threshold}\label{app:small}
+
+For $\gamma\le1/\sqrt{108}$ we claim
+\begin{equation}\label{eq:small}
+  y\le\sqrt3,\quad d\le 2W/3,\quad
+  1<b\le3/2,\quad 3/8<a<b .
+\end{equation}
+First suppose the coupling inequality is strict. Then $c<3/2$
+and $y_h<\sqrt3$. At a first contact with $y=\sqrt3$,
+$d\le2/3$, $\sigma=3s/4$ and $U=(1-s/4)/D$. Thus
+\[
+ \frac L y=1-2dU\ \ge\ \frac{7s}{4+6s}.
+\]
+As before, $e/(2d)\ge s+U(1-2dU)$. This time
+\begin{align*}
+ &D[s+U(1-2dU)]-s(h+3/4)
+ \\ &\quad=s[1/4+d(2s-1)]+(1-s/4)(1-2dU)\\
+ &\quad\ge s(-5/12+21/40)>0 .
+\end{align*}
+Equation~\eqref{eq:ylog} rules out contact. The non-strict bound
+extends to equality in $\gamma$ by continuous dependence at
+each finite $x$. Indeed the contraction in Lemma~\ref{lem:germ}
+is uniform on a small parameter interval about $1/\sqrt{108}$,
+and the exterior system is regular there on every compact
+interval away from the horizon.
+
+Now $d\le(2/3)e^{-2x}\le2W/3$ and $D\ge(4+2s)/3$.
+Thus $dU\le W(1-s/4)/(2+s)\le W(1-s/2)/2$.
+Since $2(h-b)W-\sigma\ge-W-3s/4\ge-1$,
+equation~\eqref{eq:a-eliminated} gives
+\[
+ \begin{gathered}
+ a\ge\mathcal K a\ge
+  1-\tfrac43 Ws-\tfrac12 W(1-s/2)-\tfrac19sW^2
+  \\ \ge 1-W(1/2+43s/36)>3/8 .
+ \end{gathered}
+\]
+The last step follows by maximizing a quadratic on $[0,1]$.
+This finishes the proof of~\eqref{eq:small}.

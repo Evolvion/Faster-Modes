@@ -1,0 +1,46 @@
+\section{Physical interpretation and scope}\label{sec:discussion}
+
+A kinetic test, a comparison with light and hyperbolicity answer
+different questions. The linear black holes satisfy the kinetic
+test throughout their exteriors. All have a faster root in every
+direction. Only the part up to $\gamma=1/\sqrt{108}$ has a
+hyperbolic physical polynomial throughout. The test on the
+polynomial allows repeated roots and says nothing by itself about
+a complete set of characteristic variables in an evolution gauge.
+
+In the weakly coupled linear theory on the Schwarzschild branch,
+$F=0$ in the leading term of~\eqref{eq:split} and
+$|\Psi|=3M/r^3$ for tangential propagation. Thus
+$v_+-1=12|\alpha|M/r^3+O((\alpha/M^2)^2)$ at fixed $r/M$.
+The much larger near-horizon values in Table~\ref{tab:speeds}
+are predictions of the exact classical action used here.
+They do not establish that an effective description remains
+reliable at the required frequencies. A resolvable time advance
+requires propagation over a specified path, a reference signal,
+a bandwidth and control of omitted operators~\cite{Serra,Nie}.
+The existence of a faster phase root alone yields no such
+causality conclusion~\cite{Reall}.
+
+The local results depend on the source as well as the curvature.
+With one field the transverse trace cancellation constrains a
+shifted curvature tensor, whose Weyl part can vanish independently
+of the physical one after subtraction of $\kappa I_N$. The bound
+at zero gradient changes when a cosmological constant changes
+the Ricci contraction. With independent coupling differentials
+the scalar columns instead impose a principal null direction
+of the physical Weyl tensor on the full sky. The classification
+does not apply when all fields couple only through one
+Gauss--Bonnet function~\cite{Doneva}.
+
+\paragraph*{Data and code availability.}
+The \href{https://evolvion.github.io/Faster-Modes/}{interactive guide}
+links the paper to its Lean proofs. The sources and programs are at
+\href{https://github.com/Evolvion/Faster-Modes}{github.com/Evolvion/Faster-Modes}.
+Run \texttt{python3 -B verify.py} from the repository root.
+The tests cover the spherical symbol, critical
+horizon series, constraint Jacobian, one- and two-scalar
+determinants and independent radial integrations.
+The Lean files verify selected steps, including the threshold
+from the horizon polynomial and the sign of the critical
+correction from the horizon data. The continuation argument
+is analytic. No observational data files are needed.

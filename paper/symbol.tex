@@ -1,0 +1,142 @@
+\section{Field equations and physical characteristics}\label{sec:symbol}
+
+The argument uses a real symmetric form on six metric amplitudes
+and one scalar amplitude. Its index at a null covector can
+exclude agreement of the two propagation cones even at finite
+coupling.
+
+\subsection{Conventions}
+
+Use signature $(-,+,+,+)$ and
+$R^a{}_{bcd}v^b=[\nabla_c,\nabla_d]v^a$.
+Write $R$ for the covariant curvature tensor and $R_{\rm sc}$ for
+its scalar. Put $u=\dd\phi$, $X=-u_a u^a/2$ and consider
+\begin{equation}\label{eq:action}
+ \begin{gathered}
+ \frac{1}{16\pi G_{\rm N}}\int\sqrt{-g}\,
+ \big[G(\phi) R_{\rm sc}+P(\phi,X)+f(\phi)\GB\big]\,\dd^4x,\\
+ \GB=R_{abcd}R^{abcd}-4R_{ab}R^{ab}+R_{\rm sc}^2 .
+ \end{gathered}
+\end{equation}
+A cosmological constant can be absorbed in $P$. There is no
+additional stress tensor. A minimally coupled test field defines
+the reference light cone of $g$. Primes on coupling functions
+mean scalar derivatives.
+
+For a symmetric form $b$ let $(I_b)_{abcd}=b_{ac}b_{bd}-b_{ad}b_{bc}$.
+With the metric volume tensor $\epsilon$ define
+\begin{equation}\label{eq:D}
+ \begin{gathered}
+ D(R)^{acbd}=\tfrac14\epsilon^{acmn}\epsilon^{bdpq}R_{mnpq},
+ \\ N_{ab}=Gg_{ab}-4\nabla_a\nabla_b f .
+ \end{gathered}
+\end{equation}
+Thus $D(R)^{acbd}g_{cd}$ is the Einstein tensor with both indices
+raised and $D(I_g)^{acbd}=-g^{ab}g^{cd}+g^{ad}g^{cb}$.
+The field equations in these conventions are
+\begin{align}
+ E^{ab}&=D(R)^{acbd}N_{cd}+g^{ab}\Box G-\nabla^a\nabla^b G
+          \notag\\ &\quad-\tfrac12\big(P g^{ab}+P_X u^a u^b\big)=0,\label{eq:metric}\\
+ E_\phi&=\nabla_a(P_X u^a)+P_\phi+G'R_{\rm sc}+f'\GB=0.
+ \label{eq:scalar}
+\end{align}
+For example, the part of the metric equation from $f\GB$
+is $-4D(R)^{acbd}\nabla_c\nabla_d f$. The two integrations by
+parts use $\nabla_aD(R)^{acbd}=0$ and the constant-coefficient
+Euler term has zero metric variation in four dimensions.
+These formulas give the Ricci-coupled symbol of
+\cite[Eqs.~(41)--(43)]{Thaalba} for a canonical scalar.
+\subsection{The quadratic and quartic factors}
+
+For $\xi\ne0$, metric perturbations differing by
+$\xi_{(a}w_{b)}$ have the same restriction to $W=\ker\xi$.
+The restriction identifies the gauge quotient with
+$\operatorname{Sym}^2 W^*$. A characteristic means a nonzero
+kernel on this quotient including the scalar.
+Using the principal parts of $E^{ab}$ and $-E_\phi$ in covariant
+metric variables gives the symmetric block form~\cite{Reall,Thaalba}
+\begin{equation}\label{eq:symbol}
+ \begin{gathered}
+ M(\xi)=\begin{pmatrix}A_N(\xi)&V(\xi)\\ V(\xi)^\top&S(\xi)\end{pmatrix},
+ \\ S(\xi)=-P_X\xi^2+P_{XX}(u^a\xi_a)^2,
+ \quad \xi^2=g^{-1}(\xi,\xi).
+ \end{gathered}
+\end{equation}
+The two remaining entries are
+\begin{align}
+ A_N(\xi)[p,t]&=-\tfrac12\epsilon^{acim}\epsilon^{bdjn}
+      \xi_c\xi_d N_{mn}p_{ab}t_{ij},\notag\\
+ V(\xi)^{ab}&=-4f'D(R)^{acbd}\xi_c\xi_d
+       +G'(\xi^2g^{ab}-\xi^a\xi^b).
+ \label{eq:mix}
+\end{align}
+Here $V$ acts by contraction and $V^{ab}\xi_b=0$.
+At a $g$-null $k$ with $u^ak_a=0$, the scalar entry vanishes.
+Contracting~\eqref{eq:metric} twice with $k$ gives
+$D(R)^{acbd}N_{ab}k_ck_d=G'\nabla^2\phi(k^\sharp,k^\sharp)$.
+As $N(k^\sharp,k^\sharp)=-4f'\nabla^2\phi(k^\sharp,k^\sharp)$, we get
+\begin{equation}\label{eq:pairing}
+                    S(k)=0,\qquad \tr(NV(k))=0 .
+\end{equation}
+This cancellation uses the background equation.
+
+Whenever $N$ is Lorentzian put $\Delta=\det(g^{-1}N)>0$,
+$q(\xi)=N^{-1}(\xi,\xi)$. The characteristic polynomial is
+proportional to $qQ$, where
+\begin{equation}\label{eq:quartic}
+ Q(\xi)=\Delta q(\xi) S(\xi)
+   +2\tr\big[(N V(\xi))^2\big]-\big[\tr(N V(\xi))\big]^2 .
+\end{equation}
+This is the single-scalar factorization of
+\cite[Secs.~3.2 and 4.3]{Reall}, in the form of
+\cite[Eqs.~(25)--(26)]{Thaalba}. We use it as an algebraic identity.
+\subsection{The observer and the sign at high speed}\label{sec:time}
+
+Let $e_0$ be a $g$-unit observer and $\tau=e_0^\flat$.
+Write $\xi=\omega\tau+n^\flat$ for a spatial vector $n$.
+For $|n|=1$ the positive phase speed is $\omega$ in units with $c=1$.
+For $\omega\ne0$ use the temporal gauge $p_{0a}=0$.
+In the basis $e_i+n_i e_0/\omega$ of $W$, put $B_0=N|_W$.
+Cofactor expansion gives $\det B_0=-\Delta q/\omega^2$.
+For $q\ne0$, contracting the two volume tensors in~\eqref{eq:mix} gives
+\[
+ \begin{gathered}
+ A_N[p,t]=\frac{\omega^2\det B_0}{2}
+ \\ \left\{\tr(B_0^{-1}pB_0^{-1}t)
+       -\tr(B_0^{-1}p)\tr(B_0^{-1}t)\right\}.
+ \end{gathered}
+\]
+Inverting the trace subtraction in dimension three shows that
+the scalar Schur complement equals $Q/(\Delta q)$. In coordinates
+$p_{ij}$ for $i\le j$ (both symmetric entries vary together), the
+determinants are
+\begin{equation}\label{eq:det}
+ \det A_N=-\tfrac14\Delta^2\omega^8 q^2,\qquad
+ \det M=-\tfrac14\Delta\omega^8 qQ .
+\end{equation}
+Indeed, for diagonal $B_0$ the determinant of the trace form in braces
+is $-16/(\det B_0)^4$. Polynomial continuation covers $q=0$.
+The factor $\omega^8$ comes from the gauge chart. Every $q$-null
+covector admits a pure metric polarization, since the metric kernel
+there has dimension two and scalar mixing imposes at most one
+condition on it.
+
+\begin{assumption}[Kinetic signs]\label{ass:kinetic}
+For the chosen observer, $N$ has signature $(-+++)$,
+$N|_{e_0^\perp}>0$ and $M(\tau)$ has six positive and one negative
+eigenvalue.
+\end{assumption}
+
+This says that the highest time derivatives have the same
+sign counts as in Einstein gravity with a canonical scalar.
+In particular $q(\tau)<0$ and $A_N(\tau)$ has inertia
+$(5+,1-)$. Its scalar Schur complement is positive. Hence
+\begin{equation}\label{eq:time}
+                         Q(\tau)<0 .
+\end{equation}
+If $Q(\tau+n^\flat)>0$ for a unit $n$, continuity therefore gives a
+real root of the quartic at some $\omega>1$ with that same $n$.
+The kinetic hypothesis by itself does not imply hyperbolicity.
+We use speeds as local comparisons of phase normals. Evolution
+and the interpretation of a fastest signal require additional
+assumptions~\cite{KR,Reall}.

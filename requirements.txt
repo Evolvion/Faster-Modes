@@ -1,0 +1,2 @@
+# Optional vector figure regeneration. Checks and guide data use the standard library.
+reportlab==4.4.10

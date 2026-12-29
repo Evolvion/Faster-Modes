@@ -1,0 +1,6 @@
+.DS_Store
+/lean/.lake/
+/tmp/
+__pycache__/
+*.pyc
+/.venv/

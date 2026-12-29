@@ -1,0 +1,200 @@
+\section{The spherical black-hole branch}\label{sec:exterior}
+
+A count on a circle leaves open the two radial directions and
+all oblique ones. For a linearly coupled massless scalar we will
+control the full sky at every exterior radius. We first construct
+the exterior and derive the inequalities needed for the cone
+comparison. This also establishes the background assumptions
+used in Theorem~\ref{thm:blackhole}.
+
+Take $G=1$, $P=X$, $f=\alpha\phi$. By reflecting the scalar
+we can take $\alpha>0$. Use areal radius and a static scalar,
+\[
+ g=-A(r)\,\dd t^2+\frac{\dd r^2}{F(r)}+r^2\dd\Omega_2^2,\quad
+ \phi=\phi(r),\quad \gamma=\frac{\alpha}{r_h^2}.
+\]
+Here $r_h$ is a nonextremal horizon. The branch is the one
+continuous from Schwarzschild. Numerical solutions and the
+regularity constraint at the horizon are familiar
+from~\cite{SZ,ABK,Rossi}. We give a continuation argument because
+the sign of a local characteristic at the horizon alone does not
+control the whole exterior.
+
+\subsection{Two first-order equations}
+
+Put $x=\log(r/r_h)$, use a dot for $\dd/\dd x$ and set
+\begin{equation}\label{eq:radial-vars}
+ \begin{gathered}
+ s=F,\quad W=1-s,\quad y=-\dot\phi,\\
+ \lambda=\alpha/r^2,\quad d=4\lambda y,\quad \sigma=sy^2/4 .
+ \end{gathered}
+\end{equation}
+All these variables are dimensionless. Use a static orthonormal
+frame with radial axis $1$. Denote the independent curvature
+entries by
+\[
+ (T,U,V,W)=r^2(R_{0101},R_{0202},R_{1212},R_{2323}).
+\]
+Here $V$ is a scalar curvature component, distinct from the
+mixing column $V(\xi)$. Direct differentiation gives
+\begin{equation}\label{eq:geometry}
+ \begin{gathered}
+ U=\tfrac{s}{2}\dot{\log A},\qquad V=-\dot s/2,\\
+ T=\dot U-U+U(U+V)/s,\\
+ \mathcal B=r^4\GB=-8(WT+2UV).
+ \end{gathered}
+\end{equation}
+In this frame $N=\diag(-b,a,h,h)$, where
+\begin{equation}\label{eq:blocks}
+ b=1+dU,\qquad a=1-4\lambda s(y-\dot y)-dV,\qquad h=1+ds .
+\end{equation}
+After multiplication by $r^2$, the three independent metric
+equations and the scalar equation are
+\begin{align}
+ aW+2hV&=\sigma,\qquad 2hU-bW=\sigma,\notag\\ hT&=bV-aU-\sigma,\label{eq:metric-ode}\\
+ s\dot y&=\lambda\mathcal B-(s+U-V)y .\label{eq:scalar-ode}
+\end{align}
+For example, the first equation pairs the two radial-angular
+sectional curvatures with $h$ and the purely angular one with $a$.
+
+The following order of elimination keeps the possible singular
+denominators explicit. Define
+\begin{align}
+ D&=2h-dW,\qquad U=(W+\sigma)/D,\qquad b=1+dU,\notag\\
+ \mathcal K&=1-\frac{16\lambda^2 W}{h^2}(3bW+2\sigma),
+ \label{eq:denominator}\\
+ \mathcal K a
+ &=1-d(2s+U)
+    +\frac{d^2s}{4h^2}\big[2(h-b)W-\sigma\big],
+ \label{eq:a-eliminated}\\
+ V&=\frac{\sigma-aW}{2h},\qquad T=\frac{bV-aU-\sigma}{h}.
+ \notag
+\end{align}
+Indeed, writing $e=b-a$, equations~\eqref{eq:blocks} and
+\eqref{eq:scalar-ode} give
+\begin{equation}\label{eq:e}
+                 e=2d(s+U)-4\lambda^2\mathcal B .
+\end{equation}
+Substitution of $T,V$ into $\mathcal B$ gives the affine expression
+\[
+ \mathcal B=\frac{4aW}{h^2}(3bW+2\sigma)
+               +\frac{4\sigma}{h^2}\big[2(h-b)W-\sigma\big].
+\]
+This proves~\eqref{eq:a-eliminated}. Thus the two unknowns
+$s,y$ solve
+\begin{equation}\label{eq:system}
+ \begin{gathered}
+ \dot s=-2V,\\
+ s\dot y=\mathcal F(x,s,y):=\lambda\mathcal B-(s+U-V)y,
+ \\ \lambda=\gamma e^{-2x}.
+ \end{gathered}
+\end{equation}
+For $s>0$ the elimination is reversible wherever $hD\mathcal K$
+is nonzero. To check the curvature equation for $T$, differentiate
+$D U=W+\sigma$, using
+\[
+ \begin{gathered}
+ \dot W=2V,\quad
+ \dot d=4\lambda(\dot y-2y),\\
+ \dot\sigma=-Vy^2/2+sy\dot y/2,\quad
+ \dot D=(2s-W)\dot d-6dV .
+ \end{gathered}
+\]
+Substitution of~\eqref{eq:system} and~\eqref{eq:e} gives
+$s(\dot W+\dot\sigma-U\dot D)
+=D[s(T+U)-U(U+V)]$, as required by~\eqref{eq:geometry}.
+The lapse and scalar then follow by quadrature.
+
+\subsection{Regular data at the horizon}\label{sec:horizondata}
+
+At a smooth simple horizon, $U=-V$ and $a=b=c$ in the exterior
+limit, with $h=W=1$. The equations give
+\begin{equation}\label{eq:horizon}
+ \begin{gathered}
+  U_h=c/2,\quad V_h=-c/2,\quad T_h=-c^2,\\
+  \mathcal B_h=12c^2,\quad y_h=12\gamma c,\quad
+  c=1+24\gamma^2c^2 .
+ \end{gathered}
+\end{equation}
+Take $0<\gamma<1/\sqrt{96}$ and
+\[
+ \begin{gathered}
+ c=\frac{2}{1+\sqrt{1-96\gamma^2}},\qquad
+ \mathcal K_h=\frac2c-1>0,\\ d_h=2-2/c<1,\quad
+ y_h^2=6(c-1)<6 .
+ \end{gathered}
+\]
+Both limiting coefficients in the Killing and radial directions
+are positive. The other algebraic root is outside the branch
+considered here.
+
+\begin{lemma}[Horizon germ and parameter dependence]\label{lem:germ}
+For each such $\gamma$ there is exactly one analytic germ of
+$s$ and $y$ with these data and $s(0)=0$. It gives a regular
+nonextremal Killing horizon, up to time normalization and an
+additive scalar constant. The germ is jointly analytic in
+$x$ and $\gamma$ near each interior parameter.
+\end{lemma}
+\begin{proof}
+At $s=0$ before imposing $y=y_h$, one has
+$b=2/(2-d)$, $a=(2-b)/(1-48\lambda^2 b)$ and
+$\mathcal F=12\lambda ab-(a+b)y/2$.
+At the horizon data $a_{,y}=-b_{,y}$ because
+$(1-48\gamma^2c)^2=1-96\gamma^2$. Thus
+$\mathcal F_{,y}=-c$ there. Write $s=xz$.
+The right sides of
+\[
+         x\dot z=-2V-z,\qquad x\dot y=\mathcal F/z
+\]
+are analytic at $(x,z,y)=(0,c,y_h)$ and vanish there.
+Their Jacobian in $(z,y)$ is triangular with diagonal $(-1,-1)$.
+The Briot--Bouquet theorem~\cite[Prop.~2.1]{Rong} gives the
+unique analytic germ.
+
+To see the dependence on parameters, translate the initial values
+to zero and denote the parameter by $p$. The system becomes
+$x\dot Z=J(p)Z+R(x,Z,p)$ with $J=-I+L$, $L^2=0$ and
+$R(0,0,p)=R_{,Z}(0,0,p)=0$. The horizon denominators stay
+nonzero on a small closed complex parameter disc. On that disc put
+$C=1+\sup\|L(p)\|$. Variation of constants gives
+\[
+ (\mathcal T Z)(x,p)=
+     \int_0^1 (I-L(p)\log t)\,R(tx,Z(tx,p),p)\,\dd t .
+\]
+The kernel has integral norm at most $C$. Choose $\rho>0$
+and then a small $x$ disc so that for $\|Z\|\le\rho$,
+$\|R_{,Z}\|\le1/(2C)$ and $\|R(x,0,p)\|\le\rho/(2C)$.
+The map preserves the closed ball of radius $\rho$ in the
+supremum norm and contracts by at most $1/2$. Iteration from
+zero gives a uniform limit holomorphic in both variables in
+the interior. A bounded solution tending to the same data obeys
+this integral equation as well, since $t(I-L\log t)\to0$.
+This proves uniqueness also among smooth germs.
+
+Finally $\dot{\log(A/s)}=2(U+V)/s$ is regular since $U+V$
+vanishes at $x=0$ and $\dot s(0)=c$. A positive integration
+constant gives a simple zero of $A$ and finite positive $A/s$.
+In the ingoing coordinate $\dd v=\dd t+\dd r/\sqrt{As}$ the
+radial cross coefficient is regular and nonzero. The scalar is
+analytic by $\dot\phi=-y$.
+\end{proof}
+\begin{proposition}[Exterior estimates]\label{prop:exterior}
+The germ in Lemma~\ref{lem:germ} extends to an asymptotically
+flat static exterior of positive mass. At every finite $r>r_h$,
+\begin{equation}\label{eq:keybounds}
+ \begin{gathered}
+ 0<s<1,\quad 0<d<W,\quad 0<a<b<2,\\
+ b-a>2ds,\quad \mathcal K>0,\quad U+V>0.
+ \end{gathered}
+\end{equation}
+For $0<\gamma\le 1/\sqrt{108}$ we also have
+$y\le\sqrt3$, $3/8<a<b\le3/2$.
+\end{proposition}
+
+The proof in Appendix~\ref{app:continuation} compares $y$ with
+$24\lambda U$. They agree at the horizon, but the scalar equation
+forces $y>24\lambda U$ outside. This inequality gives a lower
+bound for $\mathcal K(b-a)$ and keeps the reduced equations
+regular. The gap $b-a>2ds$ will do more than guarantee a faster
+radial mode. It limits how far a direction with a slow pure mode
+can tilt away from the tangent sphere.

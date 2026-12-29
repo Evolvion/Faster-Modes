@@ -1,0 +1,57 @@
+\subsection{High-order contact for a nonlinear coupling}\label{app:jetscritical}
+
+We now leave the linear branch. Use the notation of
+Section~\ref{sec:nonlinear}, in particular $Y=y/\sqrt3$,
+$\ell=\lambda/\sqrt3$ and $\mu=f''(\phi)/r^2$.
+\begin{proof}[Proof of Proposition~\ref{prop:order}]
+For analytic $f$ the horizon construction extends locally to
+analytic families of couplings and horizon data. In
+\eqref{eq:a-eliminated} add $-16\mu\sigma$ to the right side and
+put $\phi=\phi_h+x\psi$, so $x\dot\psi=-y-\psi$ with
+$\psi(0)=-y_h$. The new term in $\dot d$ is
+$-4\mu y^2=-16\mu\sigma/s$. It cancels the extra
+$16\mu\sigma$ in $b-a$ in the recovery of the geometric
+equation for $T$ in Section~\ref{sec:exterior}.
+At $x=0$ the dependence on $\psi$ drops out of both previous
+rows and the extra Hessian term vanishes. The Jacobian in
+$(z,y,\psi)$ is
+\[
+ \begin{pmatrix}-1&-2V_{,y}&0\\0&-1&0\\0&-1&-1\end{pmatrix}_{h}.
+\]
+Adding the identity gives a square-zero matrix. The uniform
+contraction in Lemma~\ref{lem:germ} therefore applies unchanged.
+
+Fix $r_h$, $\phi_h$ and $f'_h=r_h^2/\sqrt{108}$.
+For two couplings agreeing through derivative $n$ at $\phi_h$,
+$n\ge1$, write $\Delta_n$ for the difference of the $x^n$
+coefficients. The lower orders agree by the same recursion.
+Fix $f'_h>0$ and set
+\[
+ L=\Delta_n\ell=
+ \frac{(-\sqrt3)^n}{\sqrt3\,n!r_h^2}
+       \Delta f^{(n+1)}(\phi_h),\qquad
+ \Delta_{n-1}\mu=-nL .
+\]
+Here $\dot s=-2V$ and $\dot\phi=-\sqrt3Y$ imply
+$\Delta_n s=\Delta_n\phi=0$. With $v=\Delta_n Y$, the metric
+equations and the two Hessian entries give
+\[
+ \begin{gathered}
+ 2\Delta_n U=\Delta_n b,\qquad 2\Delta_n V=-\Delta_n a,\\
+ \Delta_n T=-\tfrac32\Delta_n(a+b),\\
+ \Delta_n b=\tfrac{27}{2}L+\tfrac34v,\qquad
+ \Delta_n a=(2n+1)\Delta_n b .
+ \end{gathered}
+\]
+Thus $\Delta_n\mathcal B=18\Delta_n(a+b)$. The scalar equation
+reads $\tfrac32(n+1)v=27L+\tfrac12\Delta_n(a+b)$,
+so $\Delta_n(a+b)=54(n+2)L$. In the tangential constant term
+we obtain $\Delta_n C=81L+\tfrac32\Delta_n(a+b)=81(n+3)L$.
+The same simple root gives
+\[
+            \Delta_n w_-=-\frac{108}{7}(n+3)L .
+\]
+The multiplier is nonzero at every order. Choose the successive
+derivatives of $f$ recursively and realize the finite list by a
+polynomial. This construction imposes no asymptotic conditions.
+\end{proof}

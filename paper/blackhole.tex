@@ -1,0 +1,325 @@
+\section{Faster modes and the hyperbolicity threshold}\label{sec:bhcones}
+
+We prove Theorem~\ref{thm:blackhole}. Work in the static frame
+at any finite $r>r_h$. Put $z=n_1^2$ for a unit spatial normal,
+so $z=0$ is tangential and $z=1$ radial. Time reversal and
+spherical symmetry make $Q(\omega\tau+n^\flat)$ quadratic in
+$w=\omega^2$. The pure squared speed is
+\begin{equation}\label{eq:pure-sphere}
+       w_T(z)=b\left(\frac{z}{a}+\frac{1-z}{h}\right).
+\end{equation}
+
+\subsection{The kinetic signs and the radial roots}
+
+At $\tau$ and $e^1$ the eigenvalues of $r^2N\mathcal J_R$ are
+$(0,aW,hV,hV)$ and $(0,-bW,hU,hU)$, respectively. Use~\eqref{eq:metric-ode} in
+the quartic to get
+\begin{align}
+ \widehat{\mathcal K}&=1-\frac{16\lambda^2W}{h^2}(3aW-2\sigma),
+\notag\\ Q(\tau)&=-ah^2\widehat{\mathcal K},\quad
+ Q(e^1)=-bh^2\mathcal K .\label{eq:time-exterior}
+\end{align}
+In particular $\widehat{\mathcal K}>\mathcal K>0$.
+The temporal Schur complement equals $\widehat{\mathcal K}$,
+so Assumption~\ref{ass:kinetic} follows from the background.
+
+At a $q$-null covector, $N|_{\ker\xi}$ has rank two and is
+positive semidefinite. In a basis with entries $(0,1,1)$ the
+mixing term in~\eqref{eq:quartic} is
+$(V^{22}-V^{33})^2+4(V^{23})^2\ge0$. For a radial covector the
+screen is the sphere and this expression vanishes by isotropy.
+The leading and constant coefficients therefore give
+\begin{equation}\label{eq:radial-poly}
+ Q(\omega\tau+e^1)=-ah^2(w-b/a)
+                         (\widehat{\mathcal K}w-\mathcal K).
+\end{equation}
+The pure squared speed $b/a>1$ occurs twice in the physical
+polynomial. The other radial squared speed is
+$\mathcal K/\widehat{\mathcal K}\in(0,1)$.
+
+\subsection{No exceptional direction in the exterior}
+
+Suppose there were an exceptional normal. The pure mode must
+satisfy $w_T\le1$. With $e=b-a$ this says
+\[
+           \frac{ze}{a}\le\frac{(1-z)(h-b)}h .
+\]
+Thus $z<1$ and $h\ge b$. Since $h-b=d(s-U)<ds$ and
+$e>2ds$, we have
+\begin{equation}\label{eq:tilt-bound}
+                   \frac{z}{1-z}<\frac a{2h}.
+\end{equation}
+Rotate about the radial axis to take $n_2=0$. On the light cone,
+$k=\tau+n^\flat$, the double dual gives
+\[
+ J_{22}:=r^2\mathcal J_R(k)(e^2,e^2)=V+Uz+T(1-z).
+\]
+For $z>0$ the scalar gradient pairs nontrivially with $k$.
+Lemma~\ref{lem:sign} would require $J_{22}\ge0$. For $z=0$,
+Lemma~\ref{lem:plane} requires $J_{22}=0$. Indeed either the
+entire column vanishes or it is proportional to the square of
+$N^{-1}k$, which has zero second spatial component.
+
+But $U+V>0$, so~\eqref{eq:tilt-bound} gives
+\[
+ \frac{J_{22}}{1-z}<V+T+\frac{a}{2h}(U+V).
+\]
+Multiplying the right side by $2h^2$ and using the metric
+equations gives
+\[
+          (b-h)\sigma-aW(h+2b-e/2)<0.
+\]
+This contradiction proves that every direction has a faster
+real root. No assumption on reality of the other roots has
+entered the argument.
+
+\subsection{The horizon limit}
+
+The limiting data~\eqref{eq:horizon} are invariant under boosts
+in the $(0,1)$ plane. For example $V_h=-U_h$ makes the mixed
+curvature with the sphere proportional to the two-dimensional
+Lorentzian metric. For a tangential unit normal, insertion in
+\eqref{eq:quartic} gives
+\begin{equation}\label{eq:horizon-Q}
+ Q_h(w)=(c-2)w^2+c(3c-1)w+c^2(2c-3).
+\end{equation}
+Equivalently the three limiting squared speeds are
+\begin{equation}\label{eq:xpm}
+ c,\qquad
+ x_\pm=\frac{c\,[3c-1\ \pm\sqrt{(c-1)(c+23)}]}{2(2-c)} .
+\end{equation}
+At general $z$ boost invariance and homogeneity replace each
+entry $x$ by $z+(1-z)x$. These are exterior limits in static
+frames. There is no static observer on the horizon itself.
+
+For $1<c<2$ we have $x_+>c$ and $x_-<1$.
+Indeed $Q_h(c)>0$ and $Q_h(1)>0$.
+At $c=3/2$, equivalently $\gamma=1/\sqrt{108}$,
+$x_-$ vanishes. For larger $\gamma$ it is negative.
+The temporal Schur complement $(2-c)/c$ remains positive
+until the upper endpoint, where $x_+$ diverges in the limit.
+
+\subsection{Reality at every radius below the threshold}\label{sec:real-bh}
+
+Let $\gamma\le 1/\sqrt{108}$. To show that the two roots
+of $Q$ in $w$ are real and positive, it suffices to show
+$Q(n^\flat)<0$. Indeed, $Q$ is nonnegative at $w_T>0$ by the
+screen formula and its leading coefficient is negative.
+Coincident roots are allowed.
+
+For $n^\flat$ the eigenvalues of $r^2N\mathcal J_R$ are zero
+and the three entries of
+\begin{equation}\label{eq:Lslots}
+ \begin{gathered}
+ \mathbf L(z)=\big(-b[Wz+V(1-z)],\,h[Uz+T(1-z)],\,
+                            \\ U[hz+a(1-z)]\big).
+ \end{gathered}
+\end{equation}
+For instance the $(1,3)$ spatial block of $\mathcal J_R$
+is $U/r^2$ times the projector orthogonal to $(n_1,n_3)$ in
+that plane. It follows that
+\begin{equation}\label{eq:Qspace}
+ \begin{gathered}
+ Q(n^\flat)=-bh[hz+a(1-z)]
+   \\ \qquad +16\lambda^2\left[2|\mathbf L(z)|^2-
+                    \Big(\sum_i L_i(z)\Big)^2\right].
+ \end{gathered}
+\end{equation}
+The first term is affine in $z$ and the positive contribution
+$2|\mathbf L(z)|^2$ is convex. We bound it at the endpoints
+using $\sigma\le3s/4$ and $3/8<a<b\le3/2$ from
+Proposition~\ref{prop:exterior}. Radially we have
+\[
+ \begin{gathered}
+ \frac{2|\mathbf L(1)|^2}{bh^2}
+ =\frac{bW(3bW+2\sigma)+\sigma^2}{bh^2}
+ \\ \le \frac92 W^2+\frac32 sW+\frac9{16}s^2<\frac{27}4 .
+ \end{gathered}
+\]
+Tangentially write $X=-bV$, $Y=aU$. The middle eigenvalue is
+$-X-Y-\sigma$ and
+\[
+ X+Y=abW/h-e\sigma/(2h),\qquad X-Y=-(a+b)\sigma/(2h).
+\]
+Expanding $3(X+Y)^2+4(X+Y)\sigma+2\sigma^2+(X-Y)^2$
+and using $0<e<3/2$ gives
+\[
+ 2|\mathbf L(0)|^2
+ \le 3a^2b^2 W^2/h^2+4abW\sigma/h+(2+b^2/h^2)\sigma^2 .
+\]
+Consequently
+\[
+ \frac{2|\mathbf L(0)|^2}{abh}
+ \le\frac{27}4 W^2+3sW+\frac{51}8 s^2<\frac{27}4
+                \qquad(0<s<1).
+\]
+Here $s+W=1$. Linear interpolation and $16\lambda^2\le4/27$
+give $Q(n^\flat)<0$ for every $z$. This proves hyperbolicity
+of the physical polynomial with respect to $\tau$ throughout
+the open exterior, including at the threshold coupling.
+
+\subsection{Loss of every hyperbolic direction above the threshold}
+
+For $\gamma>1/\sqrt{108}$ the constant term of~\eqref{eq:horizon-Q}
+is positive. It remains positive on some open exterior collar,
+where the two tangential roots in $w$ have opposite signs.
+Thus $\tau$ fails as a hyperbolic direction there.
+
+In fact no change of time covector restores hyperbolicity of
+$qQ$ in that collar. If a direction belonged to a hyperbolicity
+cone, it would be $q$-timelike since $q$ is a Lorentzian factor.
+By G{\aa}rding's theorem~\cite{Garding} its component in
+$\{qQ\ne0\}$ would be convex and every member a hyperbolic
+direction. Rotations around the radial axis preserve the
+polynomial and are connected to the identity. Averaging the
+direction with its rotation by $\pi$ would therefore give
+a radial $q$-timelike covector in the same component. By
+\eqref{eq:radial-poly} the entire radial $q$-timelike sector
+of that time orientation is free of roots and contains $\tau$
+or $-\tau$. This contradicts the tangential test. The proof of
+Theorem~\ref{thm:blackhole} is complete.
+\input{critical}
+
+\subsection{Mass and radial extent of the dilatonic onset}\label{sec:numbers}
+
+How close is the angular onset to the minimum mass of a
+dilatonic black hole? Take $f=\alpha_{\rm d}e^{-\phi}/4$ with
+$\phi(\infty)=0$ and write $m=M/\sqrt{\alpha_{\rm d}}$ for the
+scaled ADM mass. We follow the regular horizon root using
+$p=\sqrt{1-96\gamma_h^2}=2/c-1$. Increasing the horizon coupling
+decreases $p$. The exact onset is $p=1/3$ and the regularity
+limit $p=0$ is excluded.
+
+\begin{figure*}[t]\centering
+\includegraphics[width=.94\textwidth]{dilaton.pdf}
+\caption{\small\textbf{The unit-exponent dilatonic family near its minimum mass.}
+The dashed line marks $c=3/2$. Shading indicates the short branch
+past the numerical mass minimum. \textbf{A.} The angular onset
+precedes the turning point. \textbf{B.} The first zero of the slow
+tangential squared speed moves outwards from the horizon.
+The last samples use $p=10^{-4}$. The curves are numerical.}
+\label{fig:dilaton}
+\end{figure*}
+
+Figure~\ref{fig:dilaton} gives the numerical estimates
+\[
+ \begin{gathered}
+ m_*\simeq1.203599,\qquad
+ m_{\min}\simeq1.202664\quad(p\simeq0.1628),\\
+ \frac{m_*-m_{\min}}{m_{\min}}\simeq 0.0778\% .
+ \end{gathered}
+\]
+The numerical curve puts the angular failure on the last part
+of the primary branch and throughout the sampled short branch.
+The latter already has a known radial mode
+instability~\cite[Sec.~2.3]{DilatonReview}. The angular failure
+begins before the mass turns and before the regularity limit.
+
+For $p<1/3$ we locate $r_0$ by the first outward zero of
+$Q(e^3)$, the constant term of the tangential polynomial in
+$w$. At $p=10^{-4}$ we find $r_0/r_h\simeq1.006753$.
+For the exponential member of the matched pair
+in~\cite[Sec.~9]{CompanionA} the estimate is $1.00218$.
+These are areal radii. They track the imaginary tangential
+pair. Theorem~\ref{thm:critical} excludes every time covector
+on a sufficiently small collar without identifying its full
+extent or deciding hyperbolicity farther out.
+
+\paragraph*{Numerical method.}
+The program \texttt{checks/dilaton.py} sets $r_h=1$ and uses
+the reflected and shifted field $\psi$ with $\psi_h=0$ and
+$f=\gamma_h e^\psi$. Thus $\phi=\psi_\infty-\psi$ and
+$\alpha_{\rm d}=4\gamma_h e^{\psi_\infty}$ in these units.
+It advances $s,y,\psi,\nu=\tfrac12\log(A/s)$ by fourth-order
+Runge--Kutta in $x$ to $r=2$, then in $u=1/r$ to $u=0$ using
+$(1-s)/(2u)$ and $y/u$ in place of $s,y$. The first tends to
+$M$. We sample $p=i/240$ for $1\le i\le96$ and $10^{-3},10^{-4}$,
+and refine the mass minimum on $[0.14,0.19]$ by golden-section
+search. Halving the step caps and the initial $x$ offset changes
+the sampled $m$ and $r_0/r_h$ by less than $10^{-8}$.
+The mass estimates carry no claim of a unique global minimum.
+
+\subsection{Angular speeds on the linear and scalarized branches}
+
+\begin{figure*}[t]\centering
+\includegraphics[width=.94\textwidth]{horizon.pdf}
+\caption{\small\textbf{The regular horizon branch.}
+The horizontal coordinate $c$ increases monotonically with
+$\gamma$ by~\eqref{eq:horizon}. Shading marks $c>3/2$.
+\textbf{A.} The curve is $\sqrt{x_+}$ from~\eqref{eq:xpm}.
+The points show the same angular branch at the photon sphere
+from Table~\ref{tab:speeds}. \textbf{B.} The slower squared
+speed $x_-$ reaches zero at $c=3/2$. The kinetic factor
+$(2-c)/c$ stays positive until the excluded endpoint $c=2$.}
+\label{fig:horizon}
+\end{figure*}
+
+\begin{table*}[t]\centering\small
+\caption{\small\textbf{Tangential propagation on the linear branch.}
+The horizon columns are analytic exterior limits. The photon
+columns use $r_c A_{,r}=2A_c$. All speeds are relative to light
+in the static frame.}
+\label{tab:speeds}
+\vspace{4pt}
+\begin{tabular}{@{}rrrrr@{}}
+ \toprule
+ & \multicolumn{2}{c}{Horizon limit} &
+ \multicolumn{2}{c}{Photon sphere}\\
+ \cmidrule(lr){2-3}\cmidrule(l){4-5}
+ $\gamma$ & $\sqrt{x_+}$ & $x_-$ & $r_c/r_h$ & $v_+(r_c)$\\
+ \midrule
+ 0.001&1.006024& 0.988083&1.500005&1.001779\\
+ 0.020&1.132226& 0.787554&1.502114&1.036022\\
+ 0.050&1.414704& 0.528502&1.514299&1.089945\\
+ 0.080&2.022863& 0.258488&1.543243&1.138680\\
+ 0.095&3.042175& 0.030611&1.569951&1.158206\\
+ $1/\sqrt{108}$&3.240370&0&1.572788&1.159566\\
+ 0.100&4.487531&$-0.137938$&1.582528&1.163450\\
+ \bottomrule
+\end{tabular}
+\end{table*}
+
+Figure~\ref{fig:horizon} and Table~\ref{tab:speeds} contrast the
+horizon and the photon sphere. In the last row a faster real root
+coexists with an imaginary pair near the horizon. In units of the coupling length, the ADM
+mass $M/\sqrt{|\alpha|}$ is approximately $1.77913$ at
+$\gamma_*$ and approaches about $1.75334$ numerically near
+the excluded endpoint $1/\sqrt{96}$. The latter estimate uses
+$\sqrt{1-96\gamma^2}=10^{-4}$. The two scales differ
+by about $1.5\%$. We use $\gamma$ in the theorem because the
+comparison in mass would require control of the mass map.
+
+In the notation of~\cite[Eqs.~(5.12)--(5.14)]{MMT} the odd
+coefficients give $c$ and the monic angular polynomial is
+$w^2+2B_1w+B_2$. Expanding~\eqref{eq:horizon-Q} yields
+\[
+  B_1=-1-84\gamma^2+O(\gamma^4),\qquad
+  B_2=1+24\gamma^2+O(\gamma^4).
+\]
+Using $\gamma=|f'_h|/r_h^2=|\bar\eta\phi_0|/4+O(|\phi_0|^3)$
+recovers their leading small-field corrections. For their
+quartic example $f=(\eta/8)(\phi^2-0.3\phi^4)$ the local
+condition is $|\eta\phi_h(1-0.6\phi_h^2)|/r_h^2=4/\sqrt{108}$.
+This gives one relation between $\eta/r_h^2$ and $\phi_h$. Imposing
+$\phi(\infty)=0$ numerically along it gives
+\[
+  \phi_h\simeq0.626656,\quad \eta/r_h^2\simeq0.803542,
+  \quad \mu_h\simeq0.058888 .
+\]
+The value is consistent with the angular transition near $0.62$
+in the right panel of~\cite[Fig.~4]{MMT}. Their radial tachyonic
+test is a separate condition. The program \texttt{checks/quartic.py}
+shoots in $\phi_h\in[0.60,0.65]$, using two-radius extrapolation
+of $\phi-y$. Halving the step cap and doubling the outer radius
+changes the first two values by less than $10^{-7}$. This example
+tests the angular onset, with no inference of global stability.
+
+\paragraph*{Numerical checks.}
+For Table~\ref{tab:speeds}, \texttt{checks/black\_holes.py} sets $r_h=1$ and
+eliminates $F\phi_{,rr}$ directly. It evolves $F,\phi_{,r},\log(A/F)$
+in $r$ by fourth-order Runge--Kutta and bisects $U=s$.
+Halving the starting offset $2\times10^{-6}$ and the step cap
+$\min(8\times10^{-4},0.08(r-1))$ changes both photon columns
+by less than $10^{-8}$. The mass estimates extrapolate $r(1-F)/2$
+to infinity and are checked separately in \texttt{checks/scales.py}.
+The threshold proof uses no sampling.

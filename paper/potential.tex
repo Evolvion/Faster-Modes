@@ -1,0 +1,191 @@
+\section{Potentials and a sharp bound with a cosmological constant}\label{sec:potential}
+
+Which conclusions survive a change of scalar Lagrangian?
+The transverse restriction in Lemma~\ref{lem:plane} uses the
+exact background equations even for general $P$. The number of
+exceptions depends on which curvature tensor the restriction
+constrains.
+
+\begin{theorem}[General scalar Lagrangian]\label{thm:potential}
+In~\eqref{eq:action} assume $f'\ne0$ and
+Assumption~\ref{ass:kinetic}. Suppose the physical Weyl tensor
+is nonzero.
+\begin{enumerate}
+\item If $u$ is spacelike, every open patch of the sky meeting
+the transverse circle contains a faster direction, even when
+$A=0$ in~\eqref{eq:shifted-source}.
+\item If $u=0$, at most four directions on the sky are exceptional.
+The bound improves to two if $A=0$ or $N$ is proportional to $g$.
+Four are possible already for $G=1$, $P=X-2\Lambda$ and
+$f=\alpha\phi$ with a nonzero cosmological constant.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}[Proof of the bounds]
+For spacelike $u$, suppose a whole open patch meeting the
+circle is exceptional. We have~\eqref{eq:two-curvatures} by
+Theorem~\ref{thm:five}. The case $\kappa=0$ would give zero
+physical Weyl curvature. Otherwise use~\eqref{eq:tilt}, so
+\[
+ q(\xi+pz)=a^{-1}h^{-1}(\xi-p\ell,\xi-p\ell)+p^2/b
+                  \qquad(\xi\in E^*).
+\]
+At each transverse null ray in the patch, extend $\xi$ to
+a curve of matter-null covectors $\xi(p)+pz$ with
+$\xi(p)=\xi+O(p^2)$. This is possible since the differential
+of the null equation on $E^*$ is nonzero there. Along this
+curve $q\le0$ and equality holds at $p=0$.
+Differentiation gives $h^{-1}(\xi,\ell)=0$ on an arc of the conic.
+Thus $\ell=0$, again forcing zero Weyl curvature.
+
+When $u=0$ every normal is transverse. At every exception the
+same tensor $Y=\mathcal R-\kappa I_N$ vanishes on the null
+hyperplane. In particular for $K=k^\sharp$ and any screen
+vectors $X_1,X_2$,
+\[
+                 Y(K,X_1,K,X_2)=0 .
+\]
+The trace-free part makes $K$ a principal null direction of the
+Weyl part of $Y$. Five distinct exceptions force that part to
+vanish by the Petrov quartic~\cite{Reall}. If $\kappa=0$ this
+already contradicts the hypothesis. Otherwise $q$ is zero on
+the five rays. If the rays span the cotangent space, write
+$Y$ as the Kulkarni--Nomizu product of $g$ and $\Pi$.
+The restrictions give $\Pi(K,K)=\Pi(K,X_1)=0$ and zero
+screen trace of $\Pi$. Thus $K$ is an eigenvector of
+$g^{-1}\Pi$ with eigenvalue $\tr_g\Pi/2$. Four independent
+such vectors give $\Pi=0$ by tracing. Now
+$-3\kappa\Delta N^{-1}=A g^{-1}$ by~\eqref{eq:shifted-source},
+so $N$ is proportional to $g$, a contradiction.
+
+Otherwise the rays span a Lorentzian three-plane $E^*$.
+The conic proof of Theorem~\ref{thm:five} uses only the five
+restrictions and applies with a unit normal $z$ to this plane.
+It gives~\eqref{eq:two-curvatures} and~\eqref{eq:tilt}.
+If $A\ne0$ the same comparison of mixed blocks gives $\ell=0$.
+If $A=0$, vanishing of the source forces first $\nu=0$ and
+then $\kappa=0$ by linear independence of $N^{-1}$ and
+$Z\otimes Z$. Both outcomes contradict the hypothesis.
+
+For the improvement to two, the zero-gradient proof in
+Section~\ref{sec:zero} used only a curvature with vanishing
+$N$-Ricci tensor and restriction~\eqref{eq:plane}. If $A=0$,
+use $\mathcal R$ itself. If $N=c_0g$, use
+$\mathcal R+(Ac_0/3\Delta)I_N$. Its contraction with $N$
+after double duality vanishes, and the change only shifts the
+common coefficient on the hyperplanes since all $q(k)=0$.
+In either case the nonzero physical Weyl part ensures that the
+curvature used is nonzero.
+\end{proof}
+
+\subsection{A vanishing source coefficient}
+
+The source coefficient $A$ cannot simply be dropped for general $P$.
+The following example has nonzero physical Weyl curvature and
+its entire transverse circle is exceptional. Work at the origin
+in a Minkowski frame $(t,x,y,z)$, now using $\dd z$ for the unit
+covector, and set $h=-\dd t^2+\dd x^2+\dd y^2$. Take
+\begin{gather*}
+ G=1,\quad f=\phi/4,\\
+ P=X+\tfrac12+\tfrac16(X+\tfrac12)^2+\tfrac43\phi,\qquad
+ \phi=0,\quad u=\dd z,\\
+ N=h+2(\dd z+\tfrac12\dd x)^2,\\
+ \nabla^2\phi=g-N,\qquad R=(I_N-3I_h)/12 .
+\end{gather*}
+Here $P=A=0$, $P_X=1$. The preceding contractions give
+$D(R)^{acbd}N_{cd}=Z^aZ^b/2$. Also $\GB=-2/3$ and
+$\Box\phi=-3/2$, so the scalar equation is
+$-3/2+1/3+4/3-1/6=0$. With $L=e_0+e_x$ one finds
+$C(L,e_y,L,e_y)=1/48$ for the Weyl tensor $C$.
+
+For $\xi=(\xi_t,x_1,x_2,x_3)$ write $r=g^{-1}(\xi,\xi)$.
+Inserting these data in~\eqref{eq:quartic} gives
+\begin{equation}\label{eq:tilted-factors}
+ q=r-x_1x_3-\tfrac14 x_3^2,\qquad
+ Q=2q\big(-\tfrac56 r-\tfrac16 x_1x_3+\tfrac18 x_3^2\big).
+\end{equation}
+The kinetic Schur complement is $5/6$ and the spatial block of
+$N$ is positive. Both factors are luminal on $n_3=0$. For $n_3\ne0$
+their squared speeds are $1-n_1n_3-n_3^2/4$ and
+$1+n_1n_3/5-3n_3^2/20$. Thus the exceptional set also contains
+exactly those off-circle normals for which
+$-1/4\le n_1/n_3\le 3/4$. The factorization is checked in
+\texttt{checks/tilt.py}.
+
+Lemma~\ref{lem:analytic-jets} gives a local analytic solution
+through these data. In this example the auxiliary tensor
+$Y=\mathcal R-\kappa I_N$ is $-I_h/4$. Its Weyl part vanishes
+even though the physical Weyl tensor is nonzero.
+
+\subsection{Four exceptions at zero gradient}
+
+We give the sharpness construction explicitly. Fix $\alpha\ne0$.
+In an orthonormal frame set $N_*=\diag(-9,49,16,16)$ and define
+$R_*$ by the following independent entries of $H=D(R_*)$:
+\begin{equation}\label{eq:tetra}
+\begin{array}{c|rrrrrrrr}
+ ijkl&0101&0202&0303&1212&1313&2323&0213&0312\\ \hline
+ H^{ijkl}&-16&2&2&18&18&-9&6&6 .
+\end{array}
+\end{equation}
+All other entries follow by curvature symmetries or are zero.
+The two equal off-diagonal entries enforce Bianchi. Direct
+contraction gives
+\[
+ \begin{gathered}
+ H^{acbd}(N_*)_{cd}=720g^{ab},\\
+ \GB(R_*)=-2304,\qquad \tr(g^{-1}N_*)=90 .
+ \end{gathered}
+\]
+The component with four distinct indices in $R_*$ persists
+in its Weyl part. For small nonzero $\delta$ put
+\[
+ \begin{gathered}
+ t=\frac{4-\delta^2}{90},\qquad
+ \Lambda=\frac{15t\delta}{2\alpha},\qquad
+ u=0,\\ N=tN_*,\quad
+ R=-\frac{\delta}{96\alpha}R_*,\quad
+ \nabla^2\phi=\frac{g-N}{4\alpha}.
+ \end{gathered}
+\]
+The metric source is $-\Lambda g^{-1}$ and the scalar equation
+is $(4-90t-\delta^2)/(4\alpha)=0$. Both signs of $\Lambda$
+occur, and the map $\delta\mapsto\Lambda$ is locally invertible.
+The kinetic signs hold by continuity from $\delta=0$, where
+$N$ has positive spatial block and the scalar decouples in the
+symbol. Lemma~\ref{lem:analytic-jets} gives an analytic solution
+through these data.
+
+For each of the four rays
+\begin{equation}\label{eq:four-rays}
+ k=(-1,\epsilon/3,2\eta/3,2\epsilon\eta/3),
+                    \qquad \epsilon,\eta\in\{-1,1\},
+\end{equation}
+one has $\mathcal J_R(k)=0$ and $q(k)<0$. For instance the
+three time-space entries of $\mathcal J_{R_*}(-1,x,y,z)$
+are $-16x+12yz$, $2y-6xz$ and $2z-6xy$.
+At $\xi=k+p\tau$, $p>0$, $q(\xi)$ has three strictly negative
+coefficients as a polynomial in $p$. At $\delta=0$,
+$Q(\xi)/p=\Delta q(\xi)(2+p)$ also has strictly negative
+coefficients. The quotient remains a polynomial because
+$\mathcal J_R(k)=0$. Its coefficients remain negative for all
+sufficiently small $|\delta|$. Each of the four rays is therefore
+exceptional. The bound just proved excludes any other exception.
+
+In fact all roots are real for this example at small $|\delta|$.
+The values $Q(\tau)$ and $Q(n^\flat)$ are strictly negative
+uniformly on the spatial unit sphere by continuity. At both
+$q$-null roots the quartic is nonnegative by the rank-two
+screen formula in Section~\ref{sec:bhcones}. These signs give
+two positive and two negative real roots with multiplicity.
+The four exceptions do not depend on admitting complex modes.
+The exact check in \texttt{checks/cosmological.py} uses
+$\alpha=1$ and $\delta=1/10$.
+
+\paragraph*{Why curvature alone no longer suffices.}
+Take a space form $R=K I_g$, $K\ne0$, $\phi=0$, $G=1$,
+$f=\alpha\phi$ and $P=X-6K-24\alpha K^2\phi$.
+Both equations hold because $\GB=24K^2$. Here $N=g$ and
+$Q=-(1+48\alpha^2 K^2)(\xi^2)^2$. All roots are luminal
+despite nonzero Riemann curvature. Thus a general potential
+cannot simply be inserted into Theorem~\ref{thm:stationary}.

@@ -1,0 +1,87 @@
+\section{Prescribing the entire exceptional set}\label{sec:realization}
+
+The transverse bound of four is sharp even with a canonical scalar
+and a linear coupling. We can prescribe the points on any round
+circle and exclude every other direction on the sky.
+
+\begin{theorem}[Prescribed exceptions]\label{th:realization}
+Fix $G=1$, $P=X$ and $f(\phi)=\alpha\phi$ with $\alpha\ne0$.
+Choose an observer and a unit spacelike covector $z$. On the circle
+of signed normals $n$ satisfying $g^{-1}(\tau+n^\flat,z)=0$ prescribe
+any set of zero to four distinct points. A local real analytic
+vacuum solution realizes exactly this exceptional set on $S^2$
+at a point where $u=mz$ with $m>0$, the Weyl tensor is nonzero
+and the kinetic hypothesis holds. The physical polynomial is
+hyperbolic with respect to the observer time covector there.
+
+At each prescribed normal the three physical polarizations are
+luminal. Every other transverse normal admits a speed above one
+and a positive speed below one. The curvature, scalar gradient and
+scalar Hessian can all be made arbitrarily small at the point.
+\end{theorem}
+
+\paragraph*{The construction.}
+In the observer frame write $z=(z_0,\zeta)$, with
+$|\zeta|^2-z_0^2=1$. The plane $n\cdot\zeta=-z_0$ cuts the unit
+sphere in a circle. Every round circle arises this way.
+Write $e=z^\sharp$, $E=\ker z$ and $h=g-z\otimes z$. Identify
+$E^*$ with the covectors annihilating $e$. In an orthonormal
+frame on $E$ the null conic has representatives $(-1,x,y)$
+with $x^2+y^2=1$. Rescaling each future ray to unit observer
+frequency identifies this conic with the prescribed circle.
+
+Choose a symmetric contravariant form $K$ on $E$ whose quadratic
+polynomial has exactly the prescribed zeros on this conic.
+To do so, split the points into two groups of size at most two.
+For each group take the equation of a chord through a pair, a tangent
+at a singleton or the line at infinity for an empty group.
+The product of the two homogeneous linear forms gives $K$.
+For example, the polynomial $2xy$ selects the four coordinate
+directions. In all cases $K$ is not proportional to $h^{-1}$.
+Figure~\ref{fig:conic} illustrates the choice of factors.
+
+\begin{figure*}[t]
+ \centering
+ \includegraphics[width=.94\textwidth]{conics.pdf}
+ \caption{\small\textbf{Prescribing the zeros on the transverse conic.}
+ The circles show $x^2+y^2=1$ in the affine chart $k_0=-1$.
+ Each of two factors contributes a chord, a tangent or the line
+ at infinity. The marked intersections are exactly the exceptional
+ directions in Theorem~\ref{th:realization}.}
+ \label{fig:conic}
+\end{figure*}
+
+Extend $K$ by zero in the complementary direction. The idea is
+to perturb the inverse form $h^{-1}$ by a small
+multiple of $K$. On the circle the restriction of the pure
+factor then vanishes at exactly the selected points. The
+curvature must also solve both field equations and exclude
+extra exceptions off the circle. Appendix~\ref{app:circle}
+gives these data and the proof, using the local analytic
+realization in Appendix~\ref{app:jets}.
+
+A useful distinction is that a real faster root can appear
+because the coupled modes split, even in a family in which
+\emph{all} physical roots stay real. The following sign
+criterion explains this property of the construction.
+
+\begin{lemma}[Interlacing]\label{lem:interlace}
+For the one-field system with Lorentzian $N$, suppose
+\begin{equation}\label{eq:reality-signs}
+ \begin{gathered}
+ q(\tau)<0,\quad Q(\tau)<0,\\
+ q(n^\flat)>0,\quad Q(n^\flat)<0
+ \quad\text{for all spatial unit }n .
+ \end{gathered}
+\end{equation}
+Then $qQ$ is hyperbolic with respect to $\tau$.
+\end{lemma}
+\begin{proof}
+The two zeros of $q(\omega\tau+n^\flat)$ straddle zero.
+At either one, $Q\ge0$ by the screen calculation in
+Section~\ref{sec:bhcones}. The quartic is negative at zero
+and at both ends of the real line. Thus there are two roots
+on each half-line counting multiplicity. A contact with zero
+without a sign change counts at least twice. Homogeneity and
+translation of $\omega$ give the assertion on every line.
+\end{proof}

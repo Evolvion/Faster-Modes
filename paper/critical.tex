@@ -1,0 +1,171 @@
+\subsection{Which part of the threshold is universal?}\label{sec:nonlinear}
+
+The horizon value has a wider domain of validity than the
+exterior theorem. Write $w_-(x,z)$ for the smaller root in
+$w$ of the quartic near a simple slow root. Recall that $z=0$
+means propagation tangent to the sphere.
+
+\begin{theorem}[Angular onset at a smooth horizon]\label{thm:critical}
+Let $G=1$, $P=X$ and let $f$ be smooth. Assume a regular static
+spherical simple horizon with a smooth static scalar and the
+Schwarzschild-connected root in~\eqref{eq:horizon}. Write
+\[
+ \gamma_h=\frac{|f'(\phi_h)|}{r_h^2}<\frac1{\sqrt{96}},
+ \quad
+ \mu_h=\frac{f''(\phi_h)}{r_h^2},\quad \gamma_*=\frac1{\sqrt{108}} .
+\]
+The three limits in~\eqref{eq:xpm} hold with $\gamma_h$ in
+place of $\gamma$. The slower tangential squared speed has
+positive limit below $\gamma_*$ and negative limit above it.
+If $\gamma_h>\gamma_*$ and $\mu_h\ge0$, no hyperbolic direction
+of $qQ$ exists in a sufficiently small exterior collar.
+At $\gamma_h=\gamma_*$ the slower tangential root in $x=\log(r/r_h)$ has expansion
+\begin{equation}\label{eq:derivative}
+ \boxed{\quad w_-(x,0)=\frac{92+432\mu_h}{7}\,x+O(x^2).\quad}
+\end{equation}
+At $\gamma_h=\gamma_*$ the sign of $\mu_h+23/108$ therefore
+distinguishes two cases just outside the horizon. For positive
+sign the physical polynomial is hyperbolic with respect to the
+static time covector in an open collar. For negative sign the
+tangential pair is imaginary there.
+\end{theorem}
+
+\begin{proof}
+Reflect $\phi$ to make $f'_h\ge0$. Use $\lambda=f'(\phi)/r^2$,
+$\mu=f''(\phi)/r^2$ and $d=4\lambda y$. The two changes in
+the radial calculation are
+\[
+ \dot\lambda=-2\lambda-\mu y,\qquad
+ a=1-4\lambda s(y-\dot y)-dV-16\mu\sigma .
+\]
+The extra Hessian term vanishes at the horizon, where $s=0$.
+The metric and scalar equations~\eqref{eq:metric-ode}--\eqref{eq:scalar-ode}
+retain their form. This proves~\eqref{eq:horizon}
+and~\eqref{eq:horizon-Q} with the stated replacement.
+
+For the assertion about all time covectors, let $\gamma_h>\gamma_*$
+and $\mu_h\ge0$. Use $L=y-24\lambda U$ and $e=b-a$ as in
+Appendix~\ref{app:continuation}. In \eqref{eq:L} the right side
+gains $24\mu s yU$ and in \eqref{eq:egap} it gains $16\mu\sigma$.
+These changes follow from $\dot\lambda$ and the extra term in
+$a$ above. Since $L(0)=0$,
+\[
+ 2\dot L(0)=8\gamma_h(y_h^2/4+3c^2)+24\mu_h y_h U_h>0 .
+\]
+Thus $L>0$ just outside. The term $2ds$ in \eqref{eq:egap}
+has positive derivative at the horizon, and the
+other terms have nonnegative first derivatives. Hence
+$e>0$ and $\widehat{\mathcal K}>\mathcal K>0$ on a collar.
+The radial factorization \eqref{eq:radial-poly} still holds,
+since its derivation uses only the metric equations and the
+symbol. As $\mathcal K/\widehat{\mathcal K}<1<b/a$, no radial
+$q$-timelike covector is a root.
+The rotational averaging argument of the preceding subsection
+now excludes every time covector.
+
+At equality $c=3/2$. For the calculation set
+$\ell=\lambda/\sqrt3$ and $Y=y/\sqrt3$. Then
+$\ell_h=1/18$, $Y_h=1$, $\dot\ell_h=-1/9-\mu_h$,
+$\dot h_h=1$ and $\dot\sigma_h=9/8$.
+Differentiating the three metric equations, the definitions of
+$a,b$ and the scalar equation once gives
+\begin{align*}
+ \dot Y_h&=-95/12-36\mu_h,\\
+ \dot a_h&=-93/4-243\mu_h/2,\\
+ \dot b_h&=-35/4-81\mu_h/2,\\
+ \dot U_h&=-91/16-81\mu_h/4,\\
+ \dot V_h&=225/16+243\mu_h/4,\\
+ \dot T_h&=219/4+243\mu_h .
+\end{align*}
+For example, $2\dot U_h=\dot b_h-21/8$,
+$2\dot V_h=39/8-\dot a_h$ and
+$s\dot Y=\ell\mathcal B-(s+U-V)Y$.
+Let $C(x)=Q(e^3)$ for the spatial tangential normal. From
+\eqref{eq:Qspace}, with $L=(-bV,hT,aU)$,
+\[
+ C=-abh+48\ell^2[2|L|^2-(\textstyle\sum_i L_i)^2],\quad
+ \dot C_h=-69-324\mu_h .
+\]
+The zero of~\eqref{eq:horizon-Q} is simple with
+$Q_{h,w}(0)=21/4$. Implicit differentiation proves
+\eqref{eq:derivative}.
+
+Finally $Q(n^\flat)$ at the critical horizon is negative at all
+$z>0$ and has $z$ derivative $-21/4$ at $z=0$, by the boost
+formula. If $\dot C_h<0$, these signs give $Q(n^\flat)<0$
+uniformly in angle at each sufficiently small $x>0$. The time
+coefficient stays negative and the pure root stays positive.
+The same interlacing argument as in Section~\ref{sec:real-bh}
+gives hyperbolicity. If $\dot C_h>0$, the two tangential roots
+in $w$ have opposite signs.
+\end{proof}
+
+\paragraph*{Dilatonic black holes.}
+Write $f=\alpha_{\rm d}e^{-\phi}/4$ with $\alpha_{\rm d}>0$,
+as in~\cite[Sec.~2.3]{DilatonReview}. Here $\mu_h=\gamma_h$.
+Under the hypotheses of Theorem~\ref{thm:critical}, no time
+covector restores hyperbolicity on a collar whenever
+\begin{equation}\label{eq:dilaton-window}
+  \boxed{\quad\frac4{27}<\frac{\alpha_{\rm d}^2 e^{-2\phi_h}}{r_h^4}
+                 <\frac16 .\quad}
+\end{equation}
+The upper endpoint is the horizon regularity bound. At the lower
+endpoint the static time covector works just outside the horizon.
+
+Bl\'azquez-Salcedo, Kleihaus and Kunz~\cite[Sec.~2.3]{DilatonReview}
+report that the large-multipole analysis found no sign of a
+gradient instability and leave open the stability of higher modes. The
+calculation they cite for this point treats \emph{linear}
+coupling at large radius~\cite[Appendix~B]{MMFar}.
+Equation~\eqref{eq:dilaton-window} locates a short-wavelength
+angular failure for \emph{exponential} coupling close to the
+horizon. The large-radius expansion and the low-multipole mode
+calculations do not test this regime.
+
+\paragraph*{How the failure starts.}
+For the linear and unit-exponent dilatonic families let
+$\delta=\gamma_h-\gamma_*$ and let $\mu_*$ denote $\mu_h$ at
+onset. The simple root depends analytically on $(x,z,\delta)$
+by the horizon construction in Appendix~\ref{app:jetscritical}.
+At $x=z=0$, differentiating~\eqref{eq:horizon-Q} gives
+$\partial_\delta w_-=-108\sqrt3/7$. Boost invariance gives
+$\partial_z w_-=1$ at onset. Hence~\eqref{eq:derivative} yields
+\begin{equation}\label{eq:onset}
+ w_-(x,z)=z+\frac{92+432\mu_*}{7}x-\frac{108\sqrt3}{7}\delta
+                    +O\big((|x|+z+|\delta|)^2\big).
+\end{equation}
+For small $\delta>0$ the first tangential zero $r_0$ therefore obeys
+\[
+ \begin{gathered}
+ \frac{r_0-r_h}{r_h}
+ =\frac{27\sqrt3}{23+108\mu_*}\,\delta+O(\delta^2),
+ \\
+ \mu_*=\begin{cases}
+ 0 &\text{linear},\\
+ 1/\sqrt{108} &\text{dilatonic}.
+ \end{cases}
+ \end{gathered}
+\]
+At the same small excess in $\gamma_h$, the dilatonic layer is
+thinner. In the horizon limit the band of imaginary speeds has
+width of order $\sqrt{\delta}$ in $|n_1|$ for both couplings.
+These are local statements. The proof of hyperbolicity throughout
+the exterior below onset uses the linear estimates.
+
+\paragraph*{A degeneracy at equality.}
+The next result gives the freedom left when
+$\mu_h=-23/108$. Its conclusions concern local solutions.
+
+\begin{proposition}[Arbitrary order of contact]\label{prop:order}
+At $\gamma_h=\gamma_*$ an analytic coupling can prescribe any
+finite list of Taylor coefficients of $w_-(x,0)$ of positive
+orders at a regular analytic horizon. In particular the first
+nonzero coefficient can have either sign and any positive order.
+\end{proposition}
+
+The proof in Appendix~\ref{app:jetscritical} is triangular.
+Once all lower orders are fixed, the coefficient of order $n$
+depends affinely, with nonzero slope, on $f^{(n+1)}(\phi_h)$.
+Thus no fixed finite number of derivatives of the coupling
+decides the sign just outside every critical horizon. The
+calculation makes no assertion about continuation to infinity.

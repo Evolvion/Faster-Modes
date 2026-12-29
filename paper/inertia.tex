@@ -1,0 +1,136 @@
+\section{An index obstruction on a null hyperplane}\label{sec:inertia}
+
+Fix the observer in Section~\ref{sec:time}. We call a unit spatial
+normal $n$ \emph{exceptional} if there is no real characteristic
+root $\omega>1$ at that normal. We always evaluate this property
+at a single event. Complex roots neither qualify as faster
+nor disqualify an exceptional normal. A complex pair can
+coexist with a faster real root, as it does near some horizons
+in Section~\ref{sec:bhcones}. All upper bounds below also hold
+if one counts only exceptions at which every root is real.
+
+Write $k=\tau+n^\flat$ and $W=\ker k$.
+Call the normal \emph{transverse} if $u^ak_a=0$.
+These definitions use signed normals. Replacing $n$ by $-n$ changes
+the future null ray under consideration.
+
+At an exceptional normal the symmetric matrix $M(k)$ has at most
+one negative eigenvalue. Indeed in temporal gauge the inertia is
+constant on $1<\omega<\infty$ by~\eqref{eq:det}, and for large
+$\omega$ it is the kinetic inertia. The negative index can only
+decrease in the limit $\omega\downarrow1$. Also
+\begin{equation}\label{eq:necessary}
+                 q(k)\le0,\qquad Q(k)\le0 ,
+\end{equation}
+since both polynomials have negative leading coefficient.
+
+\subsection{The curvature restriction}
+
+For an algebraic curvature tensor $L$, let
+$\mathcal J_L(k)^{ab}=D(L)^{acbd}k_ck_d$.
+Contraction with $\epsilon^{acmn}k_c$ identifies two-forms on
+$W$ with vectors in $W$. Applying it to both index pairs identifies
+$L|_W$ with $\mathcal J_L(k)$, including when $W$ is null.
+In dimension three there is no further Bianchi condition.
+For $f'\ne0$ define
+\begin{equation}\label{eq:shift}
+ \mathcal R=R+\frac{G'}{4f'}I_g,\qquad
+ V(k)=-4 f'\mathcal J_{\mathcal R}(k).
+\end{equation}
+The shift leaves the physical Weyl tensor unchanged. For brevity
+write $A_N N$ for the image of $N|_W$ under the metric block.
+The volume formula~\eqref{eq:mix} gives
+\begin{equation}\label{eq:metric-line}
+ A_N N=-\mathcal J_{I_N}(k),\qquad
+ A_N[N,N]=3\Delta q(k).
+\end{equation}
+Here $D(I_N)^{acbd}=-\Delta[(N^{-1})^{ab}(N^{-1})^{cd}
+-(N^{-1})^{ad}(N^{-1})^{cb}]$ by the cofactor identity.
+
+\begin{lemma}[Transverse restriction]\label{lem:plane}
+Under the kinetic hypothesis, every transverse normal has a
+real characteristic speed $\omega\ge1$. At an exceptional
+transverse normal the luminal kernel is one-dimensional and
+purely scalar if $q(k)<0$, and three-dimensional if $q(k)=0$.
+
+If in addition $f'\ne0$, then at each such exception
+there is a real number $\kappa$ such that
+\begin{equation}\label{eq:plane}
+ \mathcal R|_W=\kappa I_N|_W,\qquad \kappa q(k)=0 .
+\end{equation}
+The same $\kappa$ works for all exceptional transverse normals
+at that event.
+\end{lemma}
+
+\begin{proof}
+Assume there is no faster root. Then $q(k)\le0$.
+First let $q(k)<0$. By~\eqref{eq:metric-line}, the metric
+amplitude $N|_W$ is a negative vector of $M(k)$.
+The scalar amplitude is null and orthogonal to it by~\eqref{eq:pairing}.
+The orthogonal complement of a negative vector in a form of
+negative index one is positive semidefinite. Thus the scalar
+amplitude is in the radical of the whole form. This forces
+$V(k)=0$. Since $A_N$ is invertible, the scalar spans the
+kernel. For $f'\ne0$ this gives~\eqref{eq:plane} with $\kappa=0$.
+
+If $q(k)=0$, these two amplitudes span a totally isotropic plane.
+In the quotient by the radical its image has dimension at most one
+by the index bound. Since $N|_W$ has rank two,
+$I_N|_W\ne0$, so $A_N N\ne0$. The mixed column must be
+of the form $V=c A_N N$. Completing the square by shifting
+the metric amplitude by $cN$ times the scalar amplitude reduces
+$M$ by congruence to $A_N\oplus0$ because $A_N[N,N]=0$.
+The two metric kernel vectors and the scalar give nullity
+three. For $f'\ne0$, equation~\eqref{eq:shift} and the
+three-dimensional identification give the asserted restriction.
+
+For distinct exceptional transverse rays the covectors are nonproportional and
+causal for $N^{-1}$. They span a Lorentzian two-plane. The common
+kernel is then a positive two-plane for $N$. Restricting both
+equalities to this plane shows that the coefficients agree, because
+$I_N$ has nonzero sectional numerator there.
+\end{proof}
+
+\subsection{A sign test off the transverse set}
+
+In the canonical massless theory a different obstruction survives
+when the scalar and metric amplitudes cease to be orthogonal.
+
+\begin{lemma}[Sign of the double dual]\label{lem:sign}
+Let $G=1$, $P=X$, $f'\ne0$ and assume the kinetic hypothesis.
+At an exceptional normal with $u^ak_a\ne0$ the contravariant
+form $\mathcal J_R(k)$ is positive semidefinite on covectors.
+\end{lemma}
+
+\begin{proof}
+Write $J=\mathcal J_R(k)$, $B_0=N|_W$. The field equation fixes
+$\tr(B_0J)=(u^ak_a)^2/2>0$. Also $S(k)=0$.
+If $q(k)<0$, $B_0>0$. Let $\lambda_i$ be the three eigenvalues
+of $B_0^{1/2}JB_0^{1/2}$ in any basis of $W$. By
+\eqref{eq:quartic} and~\eqref{eq:necessary},
+$2\sum_i\lambda_i^2\le(\sum_i\lambda_i)^2$. If the smallest
+eigenvalue were negative, the other two would have sum greater
+than the positive trace. Twice their squared norm alone would
+then exceed the square of the trace.
+
+For $q(k)=0$ choose a basis of $W$ with $B_0=\diag(0,1,1)$.
+Up to a positive factor the metric quadratic form is
+\[
+             p_{12}^2+p_{13}^2-p_{11}(p_{22}+p_{33}).
+\]
+Its radical consists of the two trace-free amplitudes on the last
+two axes. The coupling must annihilate this radical. Otherwise,
+after eliminating the invertible four-dimensional block, the
+scalar and a radical vector would supply an additional negative
+direction. Thus
+\[
+ J=\begin{pmatrix}t&w^\top\\ w&\sigma\,\mathrm{Id}_2\end{pmatrix},
+ \qquad 2\sigma=(u^ak_a)^2/2>0 .
+\]
+On the four-dimensional block, the inverse metric form evaluated
+on the functional $J:p=t p_{11}+2w_1p_{12}+2w_2p_{13}
++\sigma(p_{22}+p_{33})$ is a positive multiple of
+$4(|w|^2-t\sigma)$. The scalar diagonal is zero, so its Schur
+complement can be nonnegative only if $t\sigma\ge |w|^2$.
+This is exactly $J\ge0$.
+\end{proof}

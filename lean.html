@@ -1,0 +1,588 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="author" content="Jan Vorel">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="The proofs take the field equations, metric bounds, limiting polynomial, relevant horizon jet, screen signs and cone properties as stated inputs where needed. Global continuation, the geometric symbol reduction, Gårding’s theorem and the realization of pointwise data as solutions remain in the paper.">
+<meta name="citation_title" content="Faster modes and exceptional directions in scalar–Gauss–Bonnet gravity">
+<meta name="citation_author" content="Vorel, Jan">
+<meta name="citation_publication_date" content="2026/12/29">
+<title>Faster modes · Lean proofs · Jan Vorel</title>
+<link rel="stylesheet" href="guide/main.css">
+<script defer src="guide/site.js"></script>
+<noscript><style>.requires-js,.reading-tools,.interactive,.copy{display:none!important}</style></noscript>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header><div class="wrap mast">
+<a href="index.html" class="brand"><svg viewBox="0 0 40 36" width="40" height="36" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="20" cy="18" r="15"/><path d="M5 18h30M20 3v30M9 29 31 7"/><path stroke="#b7552e" stroke-width="3" d="M5 18a15 15 0 0 1 4-10M35 18a15 15 0 0 1-4 10"/></svg>Faster modes</a>
+<nav aria-label="Main"><a href="index.html">Guide</a><a href="letter.html">Article</a><a href="lean.html" aria-current="page">Lean proofs</a><a class="pdf" href="Faster-Modes.pdf">PDF ↗</a></nav>
+</div></header>
+<main class="wrap explore" id="content">
+<div class="eyebrow">Lean 4 · Mathlib · 6 modules</div>
+<h1>Inside the <em>proofs</em></h1>
+<p class="intro">23 checked theorems from <i>Faster modes and exceptional directions in scalar–Gauss–Bonnet gravity</i>. Expand any statement to inspect its hypotheses and proof.</p>
+<div class="scope"><h2>Scope of verification</h2><p>The proofs take the field equations, metric bounds, limiting polynomial, relevant horizon jet, screen signs and cone properties as stated inputs where needed. Global continuation, the geometric symbol reduction, Gårding’s theorem and the realization of pointwise data as solutions remain in the paper.</p>
+<details><summary>Rebuild and audit the proofs</summary>
+<pre tabindex="0"><code>cd lean
+lake exe cache get
+lake build
+lake env lean -DwarningAsError=true Audit.lean</code></pre>
+<p>Lean and Mathlib are pinned to v4.35.0-rc3. The audit checks the project modules and their generated declarations. It allows only <code>propext</code>, <code>Classical.choice</code> and <code>Quot.sound</code>. Counts on this page include public source theorems only.</p>
+<div class="refs"><a href="lean/Audit.lean">Audit.lean</a><a href="lean/FasterModes.lean">Root module</a><a href="lean/lake-manifest.json">Manifest</a></div>
+</details></div>
+<div class="proof-tools requires-js">
+<label>Find a declaration<input id="search" type="search" placeholder="Search theorem, symbol or hypothesis"></label>
+<label>Module<select id="module"><option value="">All modules</option><option value="Horizon">The sharp horizon threshold</option><option value="Directions">The obstruction to exceptions</option><option value="Exterior">Real roots in every direction</option><option value="Obstruction">Changing the time direction</option><option value="Critical">The first radial correction</option><option value="Conic">Prescribing up to four directions</option></select></label>
+<button id="expand" type="button" aria-pressed="false">Expand all</button>
+<span id="results" role="status"></span></div>
+<p id="empty" hidden>No matches. Try a shorter term or choose all modules.</p>
+<section class="module" data-name="Horizon" id="module-Horizon">
+<div class="eyebrow">01 / §6.3</div><h2>The sharp horizon threshold</h2>
+<p>Factor the horizon polynomial and order both roots. Transfer their sign through the regular horizon equation to the exact coupling threshold.</p>
+<div class="refs"><a href="letter.html#eq-horizon-Q">Read the argument ↗</a>
+<a href="index.html#horizon">Try the guide ↗</a><a href="lean/FasterModes/Horizon.lean">Source file ↗</a></div>
+<details class="declaration" id="horizonQ">
+<summary><span class="tag">Definition</span><span class="dec-title"><code>horizonQ</code>
+<span>Limiting tangential quartic, expressed as a quadratic in w.</span></span></summary>
+<div class="source-bar"><a href="lean/FasterModes/Horizon.lean">Horizon.lean · line 23</a>
+<button type="button" class="copy">Copy code</button></div>
+<pre tabindex="0"><code>def horizonQ (c w : ℝ) : ℝ :=
+  (c - 2) * w ^ 2 + c * (3 * c - 1) * w + c ^ 2 * (2 * c - 3)</code></pre></details><details class="declaration" id="fast">
+<summary><span class="tag">Definition</span><span class="dec-title"><code>fast</code>
+<span>Faster coupled squared speed in the tangential limit.</span></span></summary>
+<div class="source-bar"><a href="lean/FasterModes/Horizon.lean">Horizon.lean · line 27</a>
+<button type="button" class="copy">Copy code</button></div>
+<pre tabindex="0"><code>def fast (c : ℝ) : ℝ :=
+  c * (3 * c - 1 + Real.sqrt ((c - 1) * (c + 23))) / (2 * (2 - c))</code></pre></details><details class="declaration" id="slow">
+<summary><span class="tag">Definition</span><span class="dec-title"><code>slow</code>
+<span>Slower coupled squared speed, which can be negative.</span></span></summary>
+<div class="source-bar"><a href="lean/FasterModes/Horizon.lean">Horizon.lean · line 31</a>
+<button type="button" class="copy">Copy code</button></div>
+<pre tabindex="0"><code>def slow (c : ℝ) : ℝ :=
+  c * (3 * c - 1 - Real.sqrt ((c - 1) * (c + 23))) / (2 * (2 - c))</code></pre></details><details class="declaration" id="horizon_factor">
+<summary><span class="tag">Proof</span><span class="dec-title"><code>horizon_factor</code>
+<span>Exact factorization proves the two displayed expressions exhaust the tangential quadratic, including the zero at the threshold.</span></span></summary>
+<div class="source-bar"><a href="lean/FasterModes/Horizon.lean">Horizon.lean · line 36</a>
+<button type="button" class="copy">Copy code</button></div>
+<pre tabindex="0"><code>theorem horizon_factor {c : ℝ} (lo : 1 &lt; c) (hi : c &lt; 2) (w : ℝ) :
+    horizonQ c w = (c - 2) * (w - slow c) * (w - fast c) := by
+  have h : 0 ≤ (c - 1) * (c + 23) := mul_nonneg (by linarith) (by linarith)
+  have dn : 2 - c ≠ 0 := by linarith
+  unfold horizonQ slow fast
+  field_simp
+  linear_combination c ^ 2 * (c - 2) * Real.sq_sqrt h</code></pre></details><details class="declaration" id="root_order">
+<summary><span class="tag">Proof</span><span class="dec-title"><code>root_order</code>
+<span>The fast root exceeds even the pure tangential value, and the slow root lies below the light value.</span></span></summary>
+<div class="source-bar"><a href="lean/FasterModes/Horizon.lean">Horizon.lean · line 46</a>
+<button type="button" class="copy">Copy code</button></div>
+<pre tabindex="0"><code>theorem root_order {c : ℝ} (lo : 1 &lt; c) (hi : c &lt; 2) :
+    slow c &lt; 1 ∧ c &lt; fast c := by
+  have hc : 0 &lt; c := by linarith
+  have sep : slow c ≤ fast c := by
+    unfold slow fast
+    apply div_le_div_of_nonneg_right _ (by linarith)
+    apply mul_le_mul_of_nonneg_left _ hc.le
+    linarith [Real.sqrt_nonneg ((c - 1) * (c + 23))]
+  have between (w : ℝ) (hw : 0 &lt; horizonQ c w) : slow c &lt; w ∧ w &lt; fast c := by
+    rw [horizon_factor lo hi] at hw
+    have neg : (w - slow c) * (w - fast c) &lt; 0 := by
+      rw [mul_assoc] at hw
+      exact neg_of_mul_pos_right hw (by linarith)
+    constructor
+    · by_contra! h
+      exact neg.not_ge (mul_nonneg_of_nonpos_of_nonpos (by linarith) (by linarith))
+    · by_contra! h
+      exact neg.not_ge (mul_nonneg (by linarith) (by linarith))
+  have p1 : 0 &lt; horizonQ c 1 := by
+    have he : horizonQ c 1 = 2 * (c - 1) * (c ^ 2 + c + 1) := by unfold horizonQ; ring
+    rw [he]
+    have : 0 &lt; c - 1 := by linarith
+    positivity
+  have pc : 0 &lt; horizonQ c c := by
+    have he : horizonQ c c = 6 * c ^ 2 * (c - 1) := by unfold horizonQ; ring
+    rw [he]
+    have : 0 &lt; c - 1 := by linarith
+    positivity
+  exact ⟨(between 1 p1).1, (between c pc).2⟩</code></pre></details><details class="declaration" id="slow_sign">
+<summary><span class="tag">Proof</span><span class="dec-title"><code>slow_sign</code>
+<span>The sign change occurs exactly at c = 3/2. All three cases, including the limiting zero, follow from the product of the roots.</span></span></summary>
+<div class="source-bar"><a href="lean/FasterModes/Horizon.lean">Horizon.lean · line 78</a>
+<button type="button" class="copy">Copy code</button></div>
+<pre tabindex="0"><code>theorem slow_sign {c : ℝ} (lo : 1 &lt; c) (hi : c &lt; 2) :
+    (0 &lt; slow c ↔ c &lt; 3 / 2) ∧ (slow c = 0 ↔ c = 3 / 2) ∧
+    (slow c &lt; 0 ↔ 3 / 2 &lt; c) := by
+  have hf : 0 &lt; fast c := by linarith [(root_order lo hi).2]
+  have hc : 0 &lt; c := by linarith
+  have hp : 0 &lt; (2 - c) * fast c := mul_pos (by linarith) hf
+  have he : (2 - c) * fast c * slow c = c ^ 2 * (3 - 2 * c) := by
+    have h := horizon_factor lo hi 0
+    unfold horizonQ at h
+    linarith
+  rw [← mul_pos_iff_of_pos_left hp, ← mul_eq_zero_iff_left hp.ne&#x27;,
+    ← mul_neg_left_iff hp, he, mul_pos_iff_of_pos_left (pow_pos hc 2),
+    mul_eq_zero_iff_left (pow_pos hc 2).ne&#x27;, mul_neg_left_iff (pow_pos hc 2)]
+  constructor
+  · constructor &lt;;&gt; intro &lt;;&gt; linarith
+  constructor &lt;;&gt; constructor &lt;;&gt; intro &lt;;&gt; linarith</code></pre></details><details class="declaration" id="coupling_threshold">
+<summary><span class="tag">Proof</span><span class="dec-title"><code>coupling_threshold</code>
+<span>The regular horizon equation transfers the sign test to the exact coupling 1/√108. The upper endpoint c = 2 is excluded.</span></span></summary>
+<div class="source-bar"><a href="lean/FasterModes/Horizon.lean">Horizon.lean · line 97</a>
+<button type="button" class="copy">Copy code</button></div>
+<pre tabindex="0"><code>theorem coupling_threshold {c γ : ℝ} (lo : 1 &lt; c) (hi : c &lt; 2) (hg : 0 &lt; γ)
+    (branch : c = 1 + 24 * γ ^ 2 * c ^ 2) :
+    (0 &lt; slow c ↔ γ &lt; 1 / Real.sqrt 108) ∧
+    (slow c = 0 ↔ γ = 1 / Real.sqrt 108) ∧
+    (slow c &lt; 0 ↔ 1 / Real.sqrt 108 &lt; γ) := by
+  have hc : 0 &lt; c := by linarith
+  have d : 0 &lt; Real.sqrt 108 := by positivity
+  have sign : 0 &lt; 3 - c := by linarith
+  have pos : 0 &lt; 2 * c ^ 2 * (γ * Real.sqrt 108 + 1) := by positivity
+  have key : 2 * c ^ 2 * (γ * Real.sqrt 108 + 1) * (γ * Real.sqrt 108 - 1)
+      = (3 - c) * (2 * c - 3) := by
+    rw [mul_assoc, show (γ * Real.sqrt 108 + 1) * (γ * Real.sqrt 108 - 1)
+      = γ ^ 2 * (Real.sqrt 108) ^ 2 - 1 by ring, Real.sq_sqrt (by norm_num)]
+    linarith
+  obtain ⟨h1, h2, h3⟩ := slow_sign lo hi
+  rw [h1, h2, h3, lt_div_iff₀ d, eq_div_iff d.ne&#x27;, div_lt_iff₀ d]
+  have neg := (mul_neg_left_iff pos).symm.trans
+    ((congrArg (· &lt; 0) key).to_iff.trans (mul_neg_left_iff sign))
+  have zero := (mul_eq_zero_iff_left pos.ne&#x27;).symm.trans
+    ((congrArg (· = 0) key).to_iff.trans (mul_eq_zero_iff_left sign.ne&#x27;))
+  have plus := (mul_pos_iff_of_pos_left pos).symm.trans
+    ((congrArg (0 &lt; ·) key).to_iff.trans (mul_pos_iff_of_pos_left sign))
+  rw [sub_neg, sub_neg] at neg
+  rw [sub_eq_zero, sub_eq_zero] at zero
+  rw [sub_pos, sub_pos] at plus
+  rw [neg, zero, plus]
+  constructor
+  · constructor &lt;;&gt; intro &lt;;&gt; linarith
+  constructor &lt;;&gt; constructor &lt;;&gt; intro &lt;;&gt; linarith</code></pre></details><details class="declaration" id="angular_band">
+<summary><span class="tag">Proof</span><span class="dec-title"><code>angular_band</code>
+<span>Boost interpolation turns a negative tangential squared speed into an exact band in the squared radial fraction z.</span></span></summary>
+<div class="source-bar"><a href="lean/FasterModes/Horizon.lean">Horizon.lean · line 129</a>
+<button type="button" class="copy">Copy code</button></div>
+<pre tabindex="0"><code>theorem angular_band {x : ℝ} (hx : x &lt; 1) (z : ℝ) :
+    z + (1 - z) * x &lt; 0 ↔ z &lt; -x / (1 - x) := by
+  rw [lt_div_iff₀ (sub_pos.mpr hx)]
+  constructor &lt;;&gt; intro &lt;;&gt; linarith</code></pre></details></section><section class="module" data-name="Directions" id="module-Directions">
+<div class="eyebrow">02 / §6.2</div><h2>The obstruction to exceptions</h2>
+<p>Derive the tilt bound and the transverse sign directly from the three metric equations and exterior inequalities. The local screen lemmas give the physical implication.</p>
+<div class="refs"><a href="letter.html#eq-tilt-bound">Read the argument ↗</a>
+<a href="index.html#horizon">Try the guide ↗</a><a href="lean/FasterModes/Directions.lean">Source file ↗</a></div>
+<details class="declaration" id="tilt_bound">
+<summary><span class="tag">Proof</span><span class="dec-title"><code>tilt_bound</code>
+<span>A pure squared speed at most one forces a nonradial normal and a strict tilt bound. No assumption on reality of the mixed roots is used.</span></span></summary>
+<div class="source-bar"><a href="lean/FasterModes/Directions.lean">Directions.lean · line 20</a>
+<button type="button" class="copy">Copy code</button></div>
+<pre tabindex="0"><code>theorem tilt_bound {a b h z : ℝ} (ha : 0 &lt; a) (hh : 0 &lt; h) (ab : a &lt; b)
+    (gap : 2 * (h - b) &lt; b - a) (hz : 0 ≤ z) (hz1 : z ≤ 1)
+    (pure : b * (z / a + (1 - z) / h) ≤ 1) :
+    z &lt; 1 ∧ b ≤ h ∧ 2 * h * z &lt; a * (1 - z) := by
+  field_simp at pure
+  have cmp : (b - a) * (h * z) ≤ (h - b) * (a * (1 - z)) := by linarith
+  have lt : z &lt; 1 := by
+    rcases hz1.eq_or_lt with he | he
+    · rw [he] at cmp
+      linarith [mul_pos (sub_pos.mpr ab) hh]
+    exact he
+  have pos := mul_pos ha (sub_pos.mpr lt)
+  have nonneg := (mul_nonneg (sub_nonneg.mpr ab.le) (mul_nonneg hh.le hz)).trans cmp
+  have bh : b ≤ h := sub_nonneg.mp (nonneg_of_mul_nonneg_left nonneg pos)
+  refine ⟨lt, bh, ?_⟩
+  apply (mul_lt_mul_iff_right₀ (sub_pos.mpr ab)).mp
+  linarith [mul_lt_mul_of_pos_right gap pos]</code></pre></details><details class="declaration" id="screen_identity">
+<summary><span class="tag">Proof</span><span class="dec-title"><code>screen_identity</code>
+<span>Metric-equation reduction of the upper bound for the transverse entry, with all denominators cleared.</span></span></summary>
+<div class="source-bar"><a href="lean/FasterModes/Directions.lean">Directions.lean · line 40</a>
+<button type="button" class="copy">Copy code</button></div>
+<pre tabindex="0"><code>theorem screen_identity {a b h U V T W σ : ℝ}
+    (temporal : a * W + 2 * h * V = σ) (radial : 2 * h * U - b * W = σ)
+    (angular : h * T = b * V - a * U - σ) :
+    h * (2 * h * (V + T) + a * (U + V)) =
+      (b - h) * σ - a * W * (h + 2 * b - (b - a) / 2) := by
+  linear_combination (h + b + a / 2) * temporal - a / 2 * radial + 2 * h * angular</code></pre></details><details class="declaration" id="exterior_dichotomy">
+<summary><span class="tag">Proof</span><span class="dec-title"><code>exterior_dichotomy</code>
+<span>Either the pure root is faster than light or the screen entry is strictly negative. Together with the necessary screen sign for exceptions this is the algebraic contradiction in the all-direction proof.</span></span></summary>
+<div class="source-bar"><a href="lean/FasterModes/Directions.lean">Directions.lean · line 50</a>
+<button type="button" class="copy">Copy code</button></div>
+<pre tabindex="0"><code>theorem exterior_dichotomy {a b h z U V T W σ : ℝ}
+    (ha : 0 &lt; a) (hh : 0 &lt; h) (ab : a &lt; b) (gap : 2 * (h - b) &lt; b - a)
+    (hz : 0 ≤ z) (hz1 : z ≤ 1) (hw : 0 &lt; W) (hs : 0 ≤ σ)
+    (temporal : a * W + 2 * h * V = σ) (radial : 2 * h * U - b * W = σ)
+    (angular : h * T = b * V - a * U - σ) :
+    1 &lt; b * (z / a + (1 - z) / h) ∨ V + U * z + T * (1 - z) &lt; 0 := by
+  rcases lt_or_ge 1 (b * (z / a + (1 - z) / h)) with fast | pure
+  · exact Or.inl fast
+  right
+  obtain ⟨lt, bh, tilt⟩ := tilt_bound ha hh ab gap hz hz1 pure
+  have uv : 0 &lt; U + V := by
+    have pos : 0 &lt; h * (U + V) := by
+      linarith [mul_pos (sub_pos.mpr ab) hw]
+    exact pos_of_mul_pos_right pos hh.le
+  have bound : 2 * h * (V + T) + a * (U + V) &lt; 0 := by
+    apply neg_of_mul_neg_right _ hh.le
+    rw [screen_identity temporal radial angular]
+    exact sub_neg.mpr (lt_of_le_of_lt (mul_nonpos_of_nonpos_of_nonneg
+      (sub_nonpos.mpr bh) hs) (mul_pos (mul_pos ha hw) (by linarith)))
+  apply neg_of_mul_neg_right _ hh.le
+  linarith only [mul_lt_mul_of_pos_right tilt uv, mul_neg_of_neg_of_pos bound (sub_pos.mpr lt)]</code></pre></details></section><section class="module" data-name="Exterior" id="module-Exterior">
+<div class="eyebrow">03 / §6.4</div><h2>Real roots in every direction</h2>
+<p>Interpolate the endpoint component bounds, then factor the quartic into four real linear factors with multiplicities. Radial continuation and the endpoint estimates enter separately.</p>
+<div class="refs"><a href="letter.html#eq-Qspace">Read the argument ↗</a>
+<a href="index.html#horizon">Try the guide ↗</a><a href="lean/FasterModes/Exterior.lean">Source file ↗</a></div>
+<details class="declaration" id="blend">
+<summary><span class="tag">Definition</span><span class="dec-title"><code>blend</code>
+<span>Linear interpolation between the tangential (z = 0) and radial (z = 1) values. In the application z is the squared radial fraction.</span></span></summary>
+<div class="source-bar"><a href="lean/FasterModes/Exterior.lean">Exterior.lean · line 21</a>
+<button type="button" class="copy">Copy code</button></div>
+<pre tabindex="0"><code>def blend (z x y : ℝ) : ℝ := (1 - z) * x + z * y</code></pre></details><details class="declaration" id="energy">
+<summary><span class="tag">Definition</span><span class="dec-title"><code>energy</code>
+<span>The nonnegative part 2|L|² of the mixing term.</span></span></summary>
+<div class="source-bar"><a href="lean/FasterModes/Exterior.lean">Exterior.lean · line 24</a>
+<button type="button" class="copy">Copy code</button></div>
+<pre tabindex="0"><code>def energy (u v w : ℝ) : ℝ := 2 * (u ^ 2 + v ^ 2 + w ^ 2)</code></pre></details><details class="declaration" id="endpoint_bounds">
+<summary><span class="tag">Proof</span><span class="dec-title"><code>endpoint_bounds</code>
+<span>The endpoint estimates are strictly below 27/4 at every finite exterior radius. Strictness on the left depends on s being positive.</span></span></summary>
+<div class="source-bar"><a href="lean/FasterModes/Exterior.lean">Exterior.lean · line 28</a>
+<button type="button" class="copy">Copy code</button></div>
+<pre tabindex="0"><code>theorem endpoint_bounds {s : ℝ} (hs : 0 &lt; s) (hs1 : s &lt; 1) :
+    27 / 4 * (1 - s) ^ 2 + 3 * s * (1 - s) + 51 / 8 * s ^ 2 &lt; 27 / 4 ∧
+    9 / 2 * (1 - s) ^ 2 + 3 / 2 * s * (1 - s) + 9 / 16 * s ^ 2 &lt; 27 / 4 := by
+  constructor &lt;;&gt; nlinarith [mul_pos hs (sub_pos.mpr hs1)]</code></pre></details><details class="declaration" id="energy_convex">
+<summary><span class="tag">Proof</span><span class="dec-title"><code>energy_convex</code>
+<span>The deficit in convexity is exactly a sum of squares.</span></span></summary>
+<div class="source-bar"><a href="lean/FasterModes/Exterior.lean">Exterior.lean · line 34</a>
+<button type="button" class="copy">Copy code</button></div>
+<pre tabindex="0"><code>theorem energy_convex {z : ℝ} (hz : 0 ≤ z) (hz1 : z ≤ 1) (u v w U V W : ℝ) :
+    energy (blend z u U) (blend z v V) (blend z w W) ≤
+      blend z (energy u v w) (energy U V W) := by
+  have pos : 0 ≤ z * (1 - z) * energy (u - U) (v - V) (w - W) :=
+    mul_nonneg (mul_nonneg hz (sub_nonneg.mpr hz1)) (by unfold energy; positivity)
+  unfold energy at pos
+  unfold energy blend
+  linarith</code></pre></details><details class="declaration" id="spatial_negative">
+<summary><span class="tag">Proof</span><span class="dec-title"><code>spatial_negative</code>
+<span>If both endpoint triples satisfy the component bounds of section 6.4, the spatial constant term is strictly negative in every direction. The factor κ = 16λ² may attain 4/27.</span></span></summary>
+<div class="source-bar"><a href="lean/FasterModes/Exterior.lean">Exterior.lean · line 54</a>
+<button type="button" class="copy">Copy code</button></div>
+<pre tabindex="0"><code>theorem spatial_negative {s z κ d e u v w U V W : ℝ}
+    (hs : 0 &lt; s) (hs1 : s &lt; 1) (hz : 0 ≤ z) (hz1 : z ≤ 1)
+    (hk : 0 ≤ κ) (cap : κ ≤ 4 / 27) (hd : 0 &lt; d) (he : 0 &lt; e)
+    (tangent : energy u v w ≤
+      (27 / 4 * (1 - s) ^ 2 + 3 * s * (1 - s) + 51 / 8 * s ^ 2) * d)
+    (radial : energy U V W ≤
+      (9 / 2 * (1 - s) ^ 2 + 3 / 2 * s * (1 - s) + 9 / 16 * s ^ 2) * e) :
+    -blend z d e + κ * (energy (blend z u U) (blend z v V) (blend z w W) -
+      (blend z u U + blend z v V + blend z w W) ^ 2) &lt; 0 := by
+  obtain ⟨bt, br⟩ := endpoint_bounds hs hs1
+  have t := tangent.trans_lt (mul_lt_mul_of_pos_right bt hd)
+  have r := radial.trans_lt (mul_lt_mul_of_pos_right br he)
+  have gap := blend_pos hz hz1 (sub_pos.mpr t) (sub_pos.mpr r)
+  have bounded : energy (blend z u U) (blend z v V) (blend z w W) &lt; 27 / 4 * blend z d e := by
+    refine (energy_convex hz hz1 u v w U V W).trans_lt ?_
+    unfold blend at gap ⊢
+    linarith
+  have en : 0 ≤ energy (blend z u U) (blend z v V) (blend z w W) := by
+    unfold energy
+    positivity
+  linarith only [bounded, mul_le_mul_of_nonneg_right cap en, mul_nonneg hk
+    (sq_nonneg (blend z u U + blend z v V + blend z w W))]</code></pre></details><details class="declaration" id="interlacing">
+<summary><span class="tag">Proof</span><span class="dec-title"><code>interlacing</code>
+<span>A negative leading coefficient, negative value at zero and a nonnegative value at a positive pure root force two positive real roots straddling that root. Coincidence is allowed.</span></span></summary>
+<div class="source-bar"><a href="lean/FasterModes/Exterior.lean">Exterior.lean · line 80</a>
+<button type="button" class="copy">Copy code</button></div>
+<pre tabindex="0"><code>theorem interlacing {A B C t : ℝ} (ha : 0 &lt; A) (hc : 0 &lt; C) (ht : 0 &lt; t)
+    (screen : 0 ≤ -A * t ^ 2 + B * t - C) :
+    ∃ u v : ℝ, 0 &lt; u ∧ u ≤ t ∧ t ≤ v ∧
+      ∀ w : ℝ, -A * w ^ 2 + B * w - C = -A * (w - u) * (w - v) := by
+  have hb : 0 &lt; B := by
+    have pos : 0 &lt; B * t := by linarith [mul_pos ha (pow_pos ht 2)]
+    exact pos_of_mul_pos_left pos ht.le
+  have disc : (2 * A * t - B) ^ 2 ≤ B ^ 2 - 4 * A * C := by
+    linarith [mul_nonneg ha.le screen]
+  let d := Real.sqrt (B ^ 2 - 4 * A * C)
+  have hd : 0 ≤ d := Real.sqrt_nonneg _
+  have ds : d ^ 2 = B ^ 2 - 4 * A * C := Real.sq_sqrt ((sq_nonneg _).trans disc)
+  have small : d &lt; B := by nlinarith [mul_pos ha hc]
+  have sides : |2 * A * t - B| ≤ d := by
+    have root := Real.sqrt_le_sqrt disc
+    rwa [Real.sqrt_sq_eq_abs] at root
+  obtain ⟨lo, hi⟩ := abs_le.mp sides
+  refine ⟨(B - d) / (2 * A), (B + d) / (2 * A),
+    div_pos (sub_pos.mpr small) (by positivity), ?_, ?_, ?_⟩
+  · rw [div_le_iff₀ (by positivity)]
+    linarith
+  · rw [le_div_iff₀ (by positivity)]
+    linarith
+  · intro w
+    field_simp
+    linarith</code></pre></details><details class="declaration" id="real_frequencies">
+<summary><span class="tag">Proof</span><span class="dec-title"><code>real_frequencies</code>
+<span>Apply the screen test directly to Q(ω²). The resulting four real linear factors retain their multiplicities when the two roots coincide.</span></span></summary>
+<div class="source-bar"><a href="lean/FasterModes/Exterior.lean">Exterior.lean · line 109</a>
+<button type="button" class="copy">Copy code</button></div>
+<pre tabindex="0"><code>theorem real_frequencies {A B Q₀ t : ℝ} (ha : 0 &lt; A) (h0 : Q₀ &lt; 0) (ht : 0 &lt; t)
+    (screen : 0 ≤ -A * t ^ 2 + B * t + Q₀) :
+    ∃ p q : ℝ, 0 &lt; p ∧ p ^ 2 ≤ t ∧ t ≤ q ^ 2 ∧ 0 &lt; q ∧
+      ∀ ω : ℝ, -A * (ω ^ 2) ^ 2 + B * ω ^ 2 + Q₀ =
+        -A * (ω - p) * (ω + p) * (ω - q) * (ω + q) := by
+  obtain ⟨u, v, hu, lo, hi, fact⟩ :=
+    interlacing ha (neg_pos.mpr h0) ht (by simpa using screen)
+  have hv := ht.trans_le hi
+  refine ⟨Real.sqrt u, Real.sqrt v, Real.sqrt_pos_of_pos hu,
+    by rwa [Real.sq_sqrt hu.le], by rwa [Real.sq_sqrt hv.le], Real.sqrt_pos_of_pos hv, ?_⟩
+  intro ω
+  have f := fact (ω ^ 2)
+  rw [sub_neg_eq_add] at f
+  rw [show u = Real.sqrt u ^ 2 from (Real.sq_sqrt hu.le).symm,
+    show v = Real.sqrt v ^ 2 from (Real.sq_sqrt hv.le).symm] at f
+  rw [f]
+  ring</code></pre></details></section><section class="module" data-name="Obstruction" id="module-Obstruction">
+<div class="eyebrow">04 / §6.5</div><h2>Changing the time direction</h2>
+<p>Given the cone and rotation properties and failure of static time, construct a root-free radial contraction. Gårding’s theorem itself is a paper input.</p>
+<div class="refs"><a href="letter.html#eq-radial-poly">Read the argument ↗</a>
+<a href="index.html#horizon">Try the guide ↗</a><a href="lean/FasterModes/Obstruction.lean">Source file ↗</a></div>
+<details class="declaration" id="radial_nonzero">
+<summary><span class="tag">Proof</span><span class="dec-title"><code>radial_nonzero</code>
+<span>On a radial timelike covector the two distinct factors of the physical polynomial are both strictly positive up to an overall normalization.</span></span></summary>
+<div class="source-bar"><a href="lean/FasterModes/Obstruction.lean">Obstruction.lean · line 19</a>
+<button type="button" class="copy">Copy code</button></div>
+<pre tabindex="0"><code>theorem radial_nonzero {a b k kh t r scale : ℝ} (ha : 0 &lt; a) (ab : a &lt; b)
+    (hk : 0 &lt; k) (order : k &lt; kh) (unit : scale ≠ 0) (time : b * r ^ 2 &lt; a * t ^ 2) :
+    scale * (a * t ^ 2 - b * r ^ 2) ^ 2 * (kh * t ^ 2 - k * r ^ 2) ≠ 0 := by
+  have cmp := mul_le_mul_of_nonneg_right ab.le (sq_nonneg r)
+  have rt : r ^ 2 &lt; t ^ 2 := (mul_lt_mul_iff_right₀ ha).mp (cmp.trans_lt time)
+  have slow : 0 &lt; kh * t ^ 2 - k * r ^ 2 := sub_pos.mpr
+    ((mul_lt_mul_of_pos_left rt hk).trans_le
+      (mul_le_mul_of_nonneg_right order.le (sq_nonneg t)))
+  exact mul_ne_zero (mul_ne_zero unit (pow_ne_zero _ (sub_pos.mpr time).ne&#x27;)) slow.ne&#x27;</code></pre></details><details class="declaration" id="no_time_direction">
+<summary><span class="tag">Proof</span><span class="dec-title"><code>no_time_direction</code>
+<span>Conditional reduction from an arbitrary hyperbolic direction to static time. The half-turn midpoint belongs to the same convex cone. The radial path then contracts the spatial part to zero in the nonvanishing set.</span></span></summary>
+<div class="source-bar"><a href="lean/FasterModes/Obstruction.lean">Obstruction.lean · line 32</a>
+<button type="button" class="copy">Copy code</button></div>
+<pre tabindex="0"><code>theorem no_time_direction {a b k kh scale : ℝ} (ha : 0 &lt; a) (ab : a &lt; b)
+    (hk : 0 &lt; k) (order : k &lt; kh) (unit : scale ≠ 0)
+    {H : ℝ → ℝ → ℝ → ℝ → Prop} {P : ℝ → ℝ → ℝ → ℝ → ℝ}
+    (average : ∀ t r x y, H t r x y → H t r ((x + -x) / 2) ((y + -y) / 2))
+    (timelike : ∀ t r, H t r 0 0 → b * r ^ 2 &lt; a * t ^ 2)
+    (component : ∀ t (ρ : ℝ → ℝ), Continuous ρ → H t (ρ 0) 0 0 →
+      (∀ u ∈ Set.Icc (0 : ℝ) 1, P t (ρ u) 0 0 ≠ 0) → H t (ρ 1) 0 0)
+    (factor : ∀ t r, P t r 0 0 =
+      scale * (a * t ^ 2 - b * r ^ 2) ^ 2 * (kh * t ^ 2 - k * r ^ 2))
+    (static : ∀ t, ¬ H t 0 0 0) :
+    ∀ t r x y, ¬ H t r x y := by
+  intro t r x y candidate
+  have radial : H t r 0 0 := by simpa using average t r x y candidate
+  let ρ := fun u : ℝ =&gt; (1 - u) * r
+  have path : Continuous ρ := (continuous_const.sub continuous_id).mul continuous_const
+  have start : H t (ρ 0) 0 0 := by simpa [ρ] using radial
+  have clear (u : ℝ) (hu : u ∈ Set.Icc (0 : ℝ) 1) : P t (ρ u) 0 0 ≠ 0 := by
+    rw [factor]
+    apply radial_nonzero ha ab hk order unit
+    have one : (1 - u) ^ 2 ≤ 1 := by nlinarith [hu.1, hu.2]
+    have less : (ρ u) ^ 2 ≤ r ^ 2 := by
+      unfold ρ
+      rw [mul_pow]
+      simpa using mul_le_mul_of_nonneg_right one (sq_nonneg r)
+    exact (mul_le_mul_of_nonneg_left less (ha.trans ab).le).trans_lt (timelike t r radial)
+  apply static t
+  simpa [ρ] using component t ρ path start clear</code></pre></details></section><section class="module" data-name="Critical" id="module-Critical">
+<div class="eyebrow">05 / §6.6</div><h2>The first radial correction</h2>
+<p>Differentiate the spatial term from the supplied metric jet. Compute the derivative of a differentiable simple root and prove its one-sided sign and the dilatonic window.</p>
+<div class="refs"><a href="letter.html#thm-critical">Read the argument ↗</a>
+<a href="index.html#onset">Try the guide ↗</a><a href="lean/FasterModes/Critical.lean">Source file ↗</a></div>
+<details class="declaration" id="constantTerm">
+<summary><span class="tag">Definition</span><span class="dec-title"><code>constantTerm</code>
+<span>Tangential spatial value of the mixed polynomial when ℓ = λ/√3. Products and powers of functions are pointwise.</span></span></summary>
+<div class="source-bar"><a href="lean/FasterModes/Critical.lean">Critical.lean · line 23</a>
+<button type="button" class="copy">Copy code</button></div>
+<pre tabindex="0"><code>def constantTerm (a b h ℓ U V T : ℝ → ℝ) : ℝ → ℝ :=
+  let X := -b * V
+  let Y := h * T
+  let Z := a * U
+  (-a) * b * h + (fun x =&gt; 48 * (ℓ ^ 2) x) *
+    ((fun x =&gt; 2 * ((X ^ 2 + Y ^ 2 + Z ^ 2) x)) - (X + Y + Z) ^ 2)</code></pre></details><details class="declaration" id="derivative_constant">
+<summary><span class="tag">Proof</span><span class="dec-title"><code>derivative_constant</code>
+<span>Differentiate the full spatial expression using the product rule and the critical metric jet. This computes C′(0), including the nonlinear term.</span></span></summary>
+<div class="source-bar"><a href="lean/FasterModes/Critical.lean">Critical.lean · line 32</a>
+<button type="button" class="copy">Copy code</button></div>
+<pre tabindex="0"><code>theorem derivative_constant {μ : ℝ} {a b h ℓ U V T : ℝ → ℝ}
+    (a0 : a 0 = 3 / 2) (b0 : b 0 = 3 / 2) (h0 : h 0 = 1) (l0 : ℓ 0 = 1 / 18)
+    (u0 : U 0 = 3 / 4) (v0 : V 0 = -(3 / 4)) (t0 : T 0 = -(9 / 4))
+    (da : HasDerivAt a (-93 / 4 - 243 * μ / 2) 0)
+    (db : HasDerivAt b (-35 / 4 - 81 * μ / 2) 0) (dh : HasDerivAt h 1 0)
+    (dl : HasDerivAt ℓ (-1 / 9 - μ) 0)
+    (du : HasDerivAt U (-91 / 16 - 81 * μ / 4) 0)
+    (dv : HasDerivAt V (225 / 16 + 243 * μ / 4) 0)
+    (dt : HasDerivAt T (219 / 4 + 243 * μ) 0) :
+    HasDerivAt (constantTerm a b h ℓ U V T) (-69 - 324 * μ) 0 := by
+  have dx := db.neg.mul dv
+  have dy := dh.mul dt
+  have dz := da.mul du
+  have energy := (((dx.pow 2).add (dy.pow 2)).add (dz.pow 2)).const_mul 2
+  have traceSq := ((dx.add dy).add dz).pow 2
+  have mix := ((dl.pow 2).const_mul 48).mul (energy.sub traceSq)
+  have total := ((da.neg.mul db).mul dh).add mix
+  convert total using 1
+  · rfl
+  simp only [Pi.mul_apply, Pi.neg_apply, Pi.pow_apply, Pi.add_apply, Pi.sub_apply,
+    a0, b0, h0, l0, u0, v0, t0, Nat.cast_ofNat]
+  ring</code></pre></details><details class="declaration" id="critical_slope">
+<summary><span class="tag">Proof</span><span class="dec-title"><code>critical_slope</code>
+<span>A differentiable root through zero of A w² + B w + C = 0 has the displayed derivative. Derivatives of A and B cancel at the critical point.</span></span></summary>
+<div class="source-bar"><a href="lean/FasterModes/Critical.lean">Critical.lean · line 57</a>
+<button type="button" class="copy">Copy code</button></div>
+<pre tabindex="0"><code>theorem critical_slope {μ A&#x27; B&#x27; d : ℝ} {A B C w : ℝ → ℝ}
+    (root : ∀ᶠ x in 𝓝 (0 : ℝ), A x * w x ^ 2 + B x * w x + C x = 0)
+    (w0 : w 0 = 0) (b0 : B 0 = 21 / 4) (da : HasDerivAt A A&#x27; 0)
+    (db : HasDerivAt B B&#x27; 0) (dc : HasDerivAt C (-69 - 324 * μ) 0)
+    (dw : HasDerivAt w d 0) :
+    d = (92 + 432 * μ) / 7 := by
+  have deriv := ((da.mul (dw.pow 2)).add (db.mul dw)).add dc
+  have eq : A * w ^ 2 + B * w + C =ᶠ[𝓝 (0 : ℝ)] (fun _ =&gt; 0) := root
+  have zero := deriv.unique ((hasDerivAt_const (0 : ℝ) (0 : ℝ)).congr_of_eventuallyEq eq)
+  simp only [Pi.pow_apply, w0, b0, zero_pow (by decide : 2 ≠ 0), mul_zero, zero_mul,
+    show 2 - 1 = 1 by rfl, pow_one] at zero
+  linarith</code></pre></details><details class="declaration" id="critical_collar">
+<summary><span class="tag">Proof</span><span class="dec-title"><code>critical_collar</code>
+<span>The strict sign of μ + 23/108 decides the sign of the slow tangential squared speed on a sufficiently small open right neighbourhood. Equality is deliberately left open, since the first derivative then vanishes.</span></span></summary>
+<div class="source-bar"><a href="lean/FasterModes/Critical.lean">Critical.lean · line 73</a>
+<button type="button" class="copy">Copy code</button></div>
+<pre tabindex="0"><code>theorem critical_collar {μ : ℝ} {w : ℝ → ℝ} (w0 : w 0 = 0)
+    (dw : HasDerivAt w ((92 + 432 * μ) / 7) 0) :
+    (-23 / 108 &lt; μ → ∀ᶠ x in 𝓝[&gt;] (0 : ℝ), 0 &lt; w x) ∧
+    (μ &lt; -23 / 108 → ∀ᶠ x in 𝓝[&gt;] (0 : ℝ), w x &lt; 0) := by
+  have lim : Tendsto (fun x : ℝ =&gt; x⁻¹ * w x) (𝓝[&gt;] 0) (𝓝 ((92 + 432 * μ) / 7)) := by
+    simpa only [zero_add, w0, sub_zero, smul_eq_mul] using dw.tendsto_slope_zero_right
+  have pos : ∀ᶠ x in 𝓝[&gt;] (0 : ℝ), 0 &lt; x := self_mem_nhdsWithin
+  constructor
+  · intro hm
+    have d : 0 &lt; (92 + 432 * μ) / 7 := by linarith
+    exact (pos.and (lim.eventually (lt_mem_nhds d))).mono fun _ h =&gt;
+      pos_of_mul_pos_right h.2 (inv_pos.mpr h.1).le
+  · intro hm
+    have d : (92 + 432 * μ) / 7 &lt; 0 := by linarith
+    exact (pos.and (lim.eventually (gt_mem_nhds d))).mono fun _ h =&gt;
+      neg_of_mul_neg_right h.2 (inv_pos.mpr h.1).le</code></pre></details><details class="declaration" id="dilatonic_window">
+<summary><span class="tag">Proof</span><span class="dec-title"><code>dilatonic_window</code>
+<span>In the dilatonic convention the physical horizon ratio equals 16γ². This is the exact open window, with neither endpoint silently included.</span></span></summary>
+<div class="source-bar"><a href="lean/FasterModes/Critical.lean">Critical.lean · line 92</a>
+<button type="button" class="copy">Copy code</button></div>
+<pre tabindex="0"><code>theorem dilatonic_window {γ R : ℝ} (hg : 0 &lt; γ) (ratio : R = 16 * γ ^ 2) :
+    (1 / Real.sqrt 108 &lt; γ ∧ γ &lt; 1 / Real.sqrt 96) ↔ (4 / 27 &lt; R ∧ R &lt; 1 / 6) := by
+  have p : 0 &lt; Real.sqrt 108 := by positivity
+  have q : 0 &lt; Real.sqrt 96 := by positivity
+  have sp : (γ * Real.sqrt 108) ^ 2 = γ ^ 2 * 108 := by
+    rw [mul_pow, Real.sq_sqrt (by norm_num)]
+  have sq : (γ * Real.sqrt 96) ^ 2 = γ ^ 2 * 96 := by
+    rw [mul_pow, Real.sq_sqrt (by norm_num)]
+  rw [div_lt_iff₀ p, lt_div_iff₀ q, ratio]
+  exact and_congr (by constructor &lt;;&gt; intro &lt;;&gt; nlinarith [mul_pos hg p])
+    (by constructor &lt;;&gt; intro &lt;;&gt; nlinarith [mul_pos hg q])</code></pre></details></section><section class="module" data-name="Conic" id="module-Conic">
+<div class="eyebrow">06 / §7</div><h2>Prescribing up to four directions</h2>
+<p>Construct the two affine factors for any finite set of at most four points on the unit conic. The field-equation construction and exclusion of other directions are in Appendix C.</p>
+<div class="refs"><a href="letter.html#th-realization">Read the argument ↗</a>
+<a href="index.html#sky">Try the guide ↗</a><a href="lean/FasterModes/Conic.lean">Source file ↗</a></div>
+<details class="declaration" id="Point">
+<summary><span class="tag">Definition</span><span class="dec-title"><code>Point</code>
+<span>A point on the unit conic in the affine chart.</span></span></summary>
+<div class="source-bar"><a href="lean/FasterModes/Conic.lean">Conic.lean · line 19</a>
+<button type="button" class="copy">Copy code</button></div>
+<pre tabindex="0"><code>structure Point where
+  x : ℝ
+  y : ℝ
+  unit : x ^ 2 + y ^ 2 = 1</code></pre></details><details class="declaration" id="Line">
+<summary><span class="tag">Definition</span><span class="dec-title"><code>Line</code>
+<span>A homogeneous linear form restricted to the affine chart.</span></span></summary>
+<div class="source-bar"><a href="lean/FasterModes/Conic.lean">Conic.lean · line 25</a>
+<button type="button" class="copy">Copy code</button></div>
+<pre tabindex="0"><code>structure Line where
+  a : ℝ
+  b : ℝ
+  c : ℝ</code></pre></details><details class="declaration" id="value">
+<summary><span class="tag">Definition</span><span class="dec-title"><code>value</code>
+<span>Evaluate a factor at a transverse direction.</span></span></summary>
+<div class="source-bar"><a href="lean/FasterModes/Conic.lean">Conic.lean · line 31</a>
+<button type="button" class="copy">Copy code</button></div>
+<pre tabindex="0"><code>def value (L : Line) (p : Point) : ℝ := L.a * p.x + L.b * p.y + L.c</code></pre></details><details class="declaration" id="tangent">
+<summary><span class="tag">Proof</span><span class="dec-title"><code>tangent</code>
+<span>The tangent selects its point with no other real intersection.</span></span></summary>
+<div class="source-bar"><a href="lean/FasterModes/Conic.lean">Conic.lean · line 39</a>
+<button type="button" class="copy">Copy code</button></div>
+<pre tabindex="0"><code>theorem tangent (u p : Point) :
+    value ⟨u.x, u.y, -1⟩ p = 0 ↔ p = u := by
+  change u.x * p.x + u.y * p.y + -1 = 0 ↔ p = u
+  constructor
+  · intro h
+    have d : (p.x - u.x) ^ 2 + (p.y - u.y) ^ 2 = 0 := by
+      linarith [p.unit, u.unit]
+    apply same &lt;;&gt; nlinarith [sq_nonneg (p.x - u.x), sq_nonneg (p.y - u.y)]
+  · rintro rfl
+    nlinarith [p.unit]</code></pre></details><details class="declaration" id="chord">
+<summary><span class="tag">Definition</span><span class="dec-title"><code>chord</code>
+<span>A chord in determinant form works for vertical lines and antipodal pairs.</span></span></summary>
+<div class="source-bar"><a href="lean/FasterModes/Conic.lean">Conic.lean · line 51</a>
+<button type="button" class="copy">Copy code</button></div>
+<pre tabindex="0"><code>def chord (u v : Point) : Line :=
+  ⟨v.y - u.y, u.x - v.x, v.x * u.y - u.x * v.y⟩</code></pre></details><details class="declaration" id="chord_zeros">
+<summary><span class="tag">Proof</span><span class="dec-title"><code>chord_zeros</code>
+<span>A chord through distinct points has precisely those two zeros on the conic.</span></span></summary>
+<div class="source-bar"><a href="lean/FasterModes/Conic.lean">Conic.lean · line 74</a>
+<button type="button" class="copy">Copy code</button></div>
+<pre tabindex="0"><code>theorem chord_zeros {u v : Point} (ne : u ≠ v) (p : Point) :
+    value (chord u v) p = 0 ↔ p = u ∨ p = v := by
+  constructor
+  · intro zero
+    obtain ⟨t, px, py⟩ := on_line ne zero
+    have norm : (v.x - u.x) ^ 2 + (v.y - u.y) ^ 2 ≠ 0 := by
+      intro h
+      apply ne
+      apply same &lt;;&gt; nlinarith [sq_nonneg (v.x - u.x), sq_nonneg (v.y - u.y)]
+    have unit := p.unit
+    rw [px, py] at unit
+    have product : t * (t - 1) * ((v.x - u.x) ^ 2 + (v.y - u.y) ^ 2) = 0 := by
+      linear_combination unit - (1 - t) * u.unit - t * v.unit
+    rcases mul_eq_zero.mp ((mul_eq_zero.mp product).resolve_right norm) with ht | ht
+    · rw [ht] at px py
+      exact Or.inl (same (by linarith) (by linarith))
+    · rw [sub_eq_zero.mp ht] at px py
+      exact Or.inr (same (by linarith) (by linarith))
+  · rintro (rfl | rfl) &lt;;&gt; unfold value chord &lt;;&gt; dsimp only &lt;;&gt; ring</code></pre></details><details class="declaration" id="one_factor">
+<summary><span class="tag">Proof</span><span class="dec-title"><code>one_factor</code>
+<span>Up to two points can be selected by one factor. The constant factor one is the restriction of the line at infinity.</span></span></summary>
+<div class="source-bar"><a href="lean/FasterModes/Conic.lean">Conic.lean · line 96</a>
+<button type="button" class="copy">Copy code</button></div>
+<pre tabindex="0"><code>theorem one_factor (S : Finset Point) (size : S.card ≤ 2) :
+    ∃ L : Line, ∀ p : Point, value L p = 0 ↔ p ∈ S := by
+  classical
+  by_cases empty : S.card = 0
+  · rw [Finset.card_eq_zero.mp empty]
+    exact ⟨⟨0, 0, 1⟩, by simp [value]⟩
+  by_cases single : S.card = 1
+  · obtain ⟨u, rfl⟩ := Finset.card_eq_one.mp single
+    exact ⟨⟨u.x, u.y, -1⟩, fun p =&gt; by simp only [tangent, Finset.mem_singleton]⟩
+  obtain ⟨u, v, ne, rfl⟩ := Finset.card_eq_two.mp (show S.card = 2 by omega)
+  exact ⟨chord u v, fun p =&gt; by simpa using chord_zeros ne p⟩</code></pre></details><details class="declaration" id="prescribe">
+<summary><span class="tag">Proof</span><span class="dec-title"><code>prescribe</code>
+<span>Any prescribed set of zero through four points is exactly the zero set on the circle of the product of two affine factors.</span></span></summary>
+<div class="source-bar"><a href="lean/FasterModes/Conic.lean">Conic.lean · line 110</a>
+<button type="button" class="copy">Copy code</button></div>
+<pre tabindex="0"><code>theorem prescribe (S : Finset Point) (size : S.card ≤ 4) :
+    ∃ L M : Line, ∀ p : Point, value L p * value M p = 0 ↔ p ∈ S := by
+  classical
+  obtain ⟨T, sub, card⟩ := Finset.exists_subset_card_eq (min_le_left S.card 2)
+  obtain ⟨L, left⟩ := one_factor T (by omega)
+  obtain ⟨M, right⟩ := one_factor (S \ T) (by rw [Finset.card_sdiff_of_subset sub]; omega)
+  refine ⟨L, M, fun p =&gt; ?_⟩
+  rw [mul_eq_zero, left, right, Finset.mem_sdiff]
+  exact ⟨fun h =&gt; h.elim (fun h =&gt; sub h) And.left,
+    fun h =&gt; (em (p ∈ T)).imp_right fun ht =&gt; ⟨h, ht⟩⟩</code></pre></details></section></main>
+<footer><div class="wrap foot"><div><b>Faster modes and exceptional directions in scalar–Gauss–Bonnet gravity</b>
+<p>Jan Vorel · 29 December 2026</p></div>
+<nav aria-label="Files"><a href="Faster-Modes.pdf" download="Faster-Modes.pdf">Download PDF</a><a href="CITATION.bib">BibTeX</a>
+<a href="README.md">Reproduce</a><a href="https://github.com/Evolvion/Faster-Modes">GitHub ↗</a><a href="#content">Top ↑</a></nav></div></footer>
+</body></html>

@@ -1,0 +1,39 @@
+\usepackage{amsthm,graphicx,booktabs,xcolor}
+\usepackage[colorlinks=true]{hyperref}
+\usepackage[open,numbered,openlevel=0]{bookmark}
+\definecolor{ink}{HTML}{154E61}
+\definecolor{sea}{HTML}{006862}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{assumption}{Assumption}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\id}{\mathrm{1}}
+\newcommand{\spec}{\operatorname{spec}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\tf}{\operatorname{tf}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\Ric}{\operatorname{Ric}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Riem}{\operatorname{Riem}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\adj}{\operatorname{adj}}
+\newcommand{\GB}{\mathcal G}
+\newcommand{\ii}{\mathrm{i}}
+\newcommand{\D}{\mathrm D}
+\hypersetup{linkcolor=ink,citecolor=sea,urlcolor=sea,pdfauthor={Jan Vorel},
+ pdftitle={\fulltitle},pdfsubject={\subjectline}}
+\urlstyle{same}
+\DeclareFontShape{OT1}{cmr}{bx}{n}{<-10>cmbx10<10-12>cmbx10<12->cmbx12}{}
+\DeclareFontFamily{U}{msb}{}
+\DeclareFontShape{U}{msb}{m}{n}{<->msbm10}{}
+\DeclareFontShape{OMX}{cmex}{m}{n}{<->cmex10}{}
+\setlength{\emergencystretch}{1.4em}
+\raggedbottom
+\widowpenalty=9000 \clubpenalty=9000
+\allowdisplaybreaks[1]

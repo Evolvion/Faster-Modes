@@ -1,0 +1,148 @@
+\section{The local theorem and its sharp bounds}\label{sec:rigidity}
+\subsection{Five directions on a transverse circle}
+
+Suppose the gradient is spacelike. Write $u=mz$, $m>0$,
+$g^{-1}(z,z)=1$, $Z=z^\sharp$, $E=\ker z$ and
+$h=g-z\otimes z$. We extend the inverse of $h|_E$ by zero in
+the $z$ direction and denote it by $h^{-1}$. The transverse null
+rays form the projective null conic of $E^*=\{\xi:\xi(Z)=0\}$.
+On the observer's sky this is a round circle, great precisely
+when $z(e_0)=0$.
+
+For the shifted curvature~\eqref{eq:shift}, the metric equation reads
+\begin{equation}\label{eq:shifted-source}
+\begin{aligned}
+ D(\mathcal R)^{acbd}N_{cd}
+   &= A g^{ab}+B u^a u^b ,\\ C_0&=G''-G'f''/f',\\
+ A &= P/2-3GG'/(4f')+2XC_0,\\ B&=P_X/2+C_0 .
+\end{aligned}
+\end{equation}
+Indeed, contracting $D(I_g)$ with $N$ yields
+$-3Gg^{-1}+4[(\Box f)g^{-1}-(\nabla^2 f)^{\sharp\sharp}]$.
+The Hessians of $\phi$ cancel in the shifted equation.
+
+\begin{theorem}[Five transverse exceptions]\label{thm:five}
+Under the kinetic hypothesis, suppose $u$ is spacelike and
+$f'\ne0$. If five distinct transverse normals are exceptional, then
+\begin{equation}\label{eq:two-curvatures}
+                    \mathcal R=\kappa I_N+\nu I_h
+\end{equation}
+for real $\kappa,\nu$. When $\kappa\ne0$ we also have
+\begin{equation}\label{eq:tilt}
+ N=a h + b(z+\ell)\otimes(z+\ell),\qquad
+       a,b>0,\quad\ell\in E^* .
+\end{equation}
+If $A\ne0$, then either $\kappa=0$ or $\ell=0$.
+In particular, for $A\ne0$ and nonzero physical Weyl tensor there
+are at most four exceptional directions on the transverse circle.
+\end{theorem}
+
+\begin{proof}
+Use the common coefficient of Lemma~\ref{lem:plane} and set
+$Y=\mathcal R-\kappa I_N$. Each component of $\mathcal J_Y(k)$
+is quadratic in $k$. On the conic of $E^*$ use homogeneous
+coordinates
+\[
+         k=(-(s^2+t^2),\,s^2-t^2,\,2st,\,0).
+\]
+Five distinct zeros force each binary quartic to vanish
+identically. The kernel of restriction of quadratics on $E^*$
+to this parametrization is precisely the span of $h^{-1}$,
+as is also seen by comparing the five coefficients.
+Thus $\mathcal J_Y(k)=h^{-1}(k,k)T$ on all of $E^*$ for a fixed
+symmetric tensor $T$. Since $\mathcal J_Y(k)k=0$, $T$ annihilates
+all of $E^*$. Hence $T=-\nu Z\otimes Z$ for some $\nu$.
+
+For $k\in E^*$ one has
+$\mathcal J_{I_h}(k)=-h^{-1}(k,k)Z\otimes Z$.
+It follows that $D(Y-\nu I_h)$ has zero sectional numerator on
+every two-plane of covectors. Indeed each such plane contains a
+nonzero member of $E^*$. The double dual is an algebraic curvature
+tensor, so polarization and the first Bianchi identity show that
+it vanishes. Inverting the double dual proves~\eqref{eq:two-curvatures}.
+
+If $\kappa\ne0$ then $q$ vanishes at all five null rays by
+\eqref{eq:plane}. The same quartic argument on $E^*$ gives
+$N^{-1}|_{E^*}=a^{-1}h^{-1}|_{E^*}$. The coefficient must be
+positive by the Lorentzian index. Block inversion, or completion
+of a square, gives~\eqref{eq:tilt}. In this decomposition
+$\Delta=a^3 b$ and direct contraction gives
+\[
+ \begin{gathered}
+ D(I_N)^{acbd}N_{cd}=-3\Delta(N^{-1})^{ab},\\
+ D(I_h)^{acbd}N_{cd}=-ab(N^{-1})^{ab}-2a Z^a Z^b .
+ \end{gathered}
+\]
+Thus~\eqref{eq:shifted-source} compares
+$-(3\kappa\Delta+\nu ab)N^{-1}-2a\nu Z\otimes Z$ with
+$A g^{-1}+B m^2Z\otimes Z$. If $A\ne0$, the coefficient of
+$N^{-1}$ cannot vanish. Its mixed block must vanish, giving
+$\ell=0$.
+
+Finally both $I_h$ and $I_{a h+b z\otimes z}$ have zero Weyl
+part with respect to $g$. Expanding $h=g-z\otimes z$ expresses
+each as a linear combination of $I_g$ and the Kulkarni--Nomizu
+product of $g$ with $z\otimes z$. This proves the bound.
+\end{proof}
+
+\subsection{A spacelike gradient in the massless theory}\label{sec:canonical}
+
+For the rest of this section take $G=1$, $P=X$, $f'\ne0$
+and Assumption~\ref{ass:kinetic}. With a spacelike gradient,
+$A=X/2\ne0$. At nonzero Weyl curvature Theorem~\ref{thm:five}
+already gives the conclusion of Theorem~\ref{thm:stationary}.
+The remaining possibility is a cancellation of the Weyl part.
+We use the off-circle sign to cover it.
+
+\begin{theorem}[A spacelike gradient]\label{thm:canonical}
+If $u$ is spacelike, every open patch of the sky meeting the
+transverse circle contains a faster direction. More precisely,
+if five distinct transverse directions are exceptional, every
+nontransverse direction admits a faster characteristic.
+\end{theorem}
+
+\begin{proof}
+For spacelike $u=mz$ with $m>0$ put $Z=z^\sharp$, $E=\ker z$ and
+$h=g-z\otimes z$. The source in~\eqref{eq:metric} is
+\begin{equation}\label{eq:canonical-source}
+ D(R)^{acbd}N_{cd}
+ =-\frac{m^2}{4}g^{ab}+\frac{m^2}{2}Z^aZ^b.
+\end{equation}
+Suppose five transverse directions are exceptional.
+Since $P/2=-m^2/4\ne0$, Theorem~\ref{thm:five} applies.
+Write $J(k)=\mathcal J_R(k)$. For a nontransverse
+null $k$, Lemma~\ref{lem:sign} requires $J(k)\ge0$ if $k$ is
+exceptional.
+
+First let $R=\nu I_h$. Equation~\eqref{eq:canonical-source}
+excludes $\nu=0$. On covectors annihilating $Z$, the restriction
+of $J(k)$ is $-\nu k(Z)^2(g|_E)^{-1}$. This follows by taking
+$Z$ as the last spatial axis in the two volume tensors defining
+$D$. The restriction is indefinite.
+
+In the other case $N=ah+b\,z\otimes z$ and
+$R=\kappa I_N+\nu I_h$, with $a,b>0$.
+The contraction $D(R)^{acbd}z_a z_b$ restricts on $E^*$ to
+$-(a^2\kappa+\nu)(g|_E)^{-1}$ and annihilates $z$.
+Its contraction with $N$ and the null identity
+$g^{-1}(k-k(Z)z,k-k(Z)z)=-k(Z)^2$ give
+\[
+ -3a(a^2\kappa+\nu)=\frac{m^2}{4},\qquad
+ J(k)(z,z)=-\frac{m^2}{12a}k(Z)^2<0 .
+\]
+Thus neither case permits a nontransverse exception. Any open
+patch meeting the transverse circle contains five points of
+that circle and a point off it. This proves the assertion.
+\end{proof}
+
+\input{zero}
+
+\begin{proof}[Proof of Theorem~\ref{thm:stationary}]
+A covector annihilating a timelike vector is zero or spacelike.
+In the spacelike case Theorem~\ref{thm:canonical} gives a faster
+direction in every open patch meeting the transverse circle.
+In the zero case Theorem~\ref{thm:zero} leaves at most two
+exceptions. The metric equation also excludes $R=0$ at any
+spacelike gradient in this theory.
+\end{proof}
+

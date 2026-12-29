@@ -1,0 +1,92 @@
+\section{Realizing every full-sky configuration}\label{app:full}
+
+\begin{proof}[Proof of Theorem~\ref{thm:several-realization}]
+Use the pointwise data in~\eqref{eq:two-data}. For each
+construction fix the curvature $Y$ first and then take
+$0<|t|$ sufficiently small. The factorization in
+Section~\ref{sec:two-reality} shows that all physical roots
+are real. It also shows that $Y|_{\ker k}=0$ is sufficient
+for an exception. By~\eqref{eq:several-contact} any exceptional direction
+must have $Y|_{\ker k}$ proportional to $I_g|_{\ker k}$.
+If even one restriction of $Y$ is zero, the proportionality
+constant for any other exception must be zero by intersection
+on a spacelike two-plane.
+
+\paragraph*{Finite sets.}
+Partition the prescribed points into two groups of size at most
+two. For each group take a covector two-plane whose null lines
+give exactly that group. Use the span of the null covectors
+for a pair, the span of a null covector and an orthogonal
+spacelike covector for a singleton, and a spacelike plane for
+an empty group. Let $F_1,F_2$ be the simple two-forms obtained
+by wedging a basis in each plane. Take the algebraic curvature
+with sectional polynomial
+\[
+ Y(X,Z,X,Z)=F_1(X,Z)\,F_2(X,Z).
+\]
+It is the symmetrized tensor product with its alternating
+four-form removed. The restriction to $\ker k$ vanishes precisely
+when one factor restricts to zero, equivalently when $k$ lies
+in one of the chosen covector planes. Indeed the product of
+two polynomials can vanish identically only if one does.
+For a nonempty prescribed set the preceding intersection argument
+now excludes additional exceptions.
+
+For the empty set use $F_1=e^1\wedge e^2$ and
+$F_2=e^2\wedge e^3$ in the observer coframe. Projection of
+each null hyperplane to the spatial slice is an isomorphism,
+so these two restricted forms remain independent. Their
+symmetrized product on bivectors has rank two whereas
+$I_g|_{\ker k}$ has rank one. No exception is possible.
+
+In every finite case choose a null covector $k$ outside both
+planes and their $g^{-1}$-orthogonal complements. Each excluded
+plane contains at most two null lines. On the Euclidean screen
+$K^\perp/\mathbb R K$, $K=k^\sharp$, the linear forms
+$F_i(K,\cdot)$ are both nonzero. Indeed if one vanished there,
+$F_i(K,\cdot)$ would be proportional to $k$, forcing membership
+in its plane or the orthogonal complement. Their product vanishes
+on a line but does not vanish identically. It cannot be a
+multiple of the screen norm squared, as vanishing Weyl curvature
+would require. The scalar subtraction in
+\eqref{eq:two-data} preserves this conclusion.
+
+\paragraph*{The circle and the whole sky.}
+For a circle let its null vectors span the Lorentzian
+three-plane $\ker z$ with $z$ unit spacelike. Take
+$Y=I_{g-z\otimes z}$. If $k(z^\sharp)=0$ the projected
+hyperplane is a null two-plane in $\ker z$ and the induced
+metric has rank one, so $Y|_{\ker k}=0$. Otherwise projection
+along $z^\sharp$ maps $\ker k$ isomorphically to $\ker z$,
+giving a nonzero restriction. The circle is therefore exact.
+Flat space with both fields identically zero realizes the
+whole sky.
+
+\paragraph*{Analytic realization.}
+The proof of Lemma~\ref{lem:analytic-jets} extends to
+\eqref{eq:fixed-two} by prescribing the data of both scalars
+and their normal derivatives. In Gaussian time the new term
+$\beta(g_{0\mu}\Box\psi-\nabla_0\nabla_\mu\psi)$ contains no
+second time derivative. Its metric dependence involves at most
+first derivatives. At the zero jet the four constraint variables
+of that lemma therefore have the same invertible Jacobian.
+The spatial metric and two scalar evolution equations have
+invertible time coefficient by the kinetic calculation above.
+The analytic equations match the prescribed derivatives by the
+same implicit function argument. The identity propagating
+the constraints now contains
+$E_\phi\nabla_b\phi+E_\psi\nabla_b\psi$ in place of its single
+scalar term. This gives local analytic solutions for all
+sufficiently small $|t|$.
+\end{proof}
+
+The script \texttt{checks/converse.py} takes
+$\alpha=1/4$, $\beta=1/3$ and $t=\pm1/32$. Its 18 sets of
+pointwise data include concyclic and nonconcyclic quadruples,
+great and displaced circles, and the empty and full skies.
+It checks the field equations and the kinetic inertia. For
+64 selected exceptions it certifies the absence of faster
+roots by exact interpolation of the $8\times8$ determinant.
+The index test detects faster roots in 116 further directions.
+The program also compares the full matrix determinant with
+\eqref{eq:two-H} in 1260 rational tests.
